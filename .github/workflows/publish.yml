@@ -1,0 +1,41 @@
+# Publishes this package to the Go module proxy when a tag v<version> is pushed.
+# ms-core's scripts/publish-packages.py pushes that tag after a prod release changed the package (it regenerates
+# all six SDKs from the public API contracts and runs their tests first). Every Metric Sensei SDK has this same workflow: test.yml first, then one publish job.
+# Generated from ms-api scripts/sdkgen/templates/go/github/: change it there, never in the SDK repository.
+#
+# Go has no upload: a module version is its tag. This job checks the tag against the package's SDKVersion (the
+# tag is v1.<year><MMDD>.<N> for version <year>.<MMDD>.<N>, see ms-api generate_sdks.go_tag) and asks
+# proxy.golang.org for it, so pkg.go.dev lists it at once. The repository must be public. No secret is needed.
+#
+# Runs only once the repository variable PUBLISH_ENABLED is "true"; before that a tag publishes nothing. Run it by
+# hand on such a tag later: Actions > publish > Run workflow > Use workflow from: the tag.
+name: publish
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: ${{ vars.PUBLISH_ENABLED == 'true' }}
+    uses: ./.github/workflows/test.yml
+  publish:
+    needs: test
+    if: ${{ vars.PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment: go-proxy
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27"
+      - name: Tag matches the package version
+        run: |
+          v="$(sed -nE 's/^[[:space:]]*SDKVersion = "(.*)"$/\1/p' client.go)"
+          [ "v1.${v%%.*}$(printf %04d "$(echo "$v" | cut -d. -f2)").${v##*.}" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != package version $v"; exit 1; }
+      - name: Ask the Go module proxy for this version
+        # Asked from outside the module: Go refuses a version query for the module it is working in.
+        run: |
+          module="$(go list -m)"
+          cd "$RUNNER_TEMP" && GOPROXY=https://proxy.golang.org go list -m "$module@$GITHUB_REF_NAME"

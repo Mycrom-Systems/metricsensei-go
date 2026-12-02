@@ -2876,6 +2876,15 @@ func (c *AdminClient) DisableSiteProxy(ctx context.Context, params Params, opts 
 	return c.Call(ctx, Spec{Method: "DELETE", Path: "/clients/{client}/tracked-sites/{website}/proxy", PathParams: []string{"client", "website"}}, params, opts...)
 }
 
+// CheckSiteProxy: Check that a website's first-party proxy works
+//
+// POST /clients/{client}/tracked-sites/{website}/proxy/check
+//
+// Params: client, website.
+func (c *AdminClient) CheckSiteProxy(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/proxy/check", PathParams: []string{"client", "website"}}, params, opts...)
+}
+
 // LookupVisitor: Everything we know about one visitor, person or household
 //
 // GET /clients/{client}/attribution/lookup

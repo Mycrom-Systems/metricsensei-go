@@ -452,9 +452,9 @@ func (c *AdminClient) GetAgencyRollup(ctx context.Context, params Params, opts .
 //
 // GET /agencies/{agency}/rollup/{service}
 //
-// Params: agency, service, days, label, clients, fields.
+// Params: agency, service, days, view, label, clients, fields.
 func (c *AdminClient) GetAgencyServiceRollup(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/agencies/{agency}/rollup/{service}", PathParams: []string{"agency", "service"}, Query: []string{"days", "label", "clients", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/agencies/{agency}/rollup/{service}", PathParams: []string{"agency", "service"}, Query: []string{"days", "view", "label", "clients", "fields"}}, params, opts...)
 }
 
 // RunAgencyServiceAction: Run one safe action on several of an agency's clients
@@ -842,6 +842,15 @@ func (c *AdminClient) TurnOffShopifyTracking(ctx context.Context, params Params,
 // Params: client, data_source, check, fields.
 func (c *AdminClient) GetShopifyThemeEmbed(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/data-sources/{data_source}/shopify-tracking/embed", PathParams: []string{"client", "data_source"}, Query: []string{"check", "fields"}}, params, opts...)
+}
+
+// GetShopifyCustomPixel: The Metric Sensei custom pixel for a Shopify store on its own custom app
+//
+// GET /clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel
+//
+// Params: client, data_source, fields.
+func (c *AdminClient) GetShopifyCustomPixel(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel", PathParams: []string{"client", "data_source"}, Query: []string{"fields"}}, params, opts...)
 }
 
 // GetBlazeoWebhook: Whether Blazeo is sending leads to a Blazeo data source
@@ -1570,13 +1579,13 @@ func (c *AdminClient) CheckDataSourceAccounts(ctx context.Context, params Params
 	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sources/{data_source}/setup/accounts/check", PathParams: []string{"client", "data_source"}, Body: []string{"full"}, TakesKey: true}, params, opts...)
 }
 
-// SetDataSourceCustomerMatch: Mark a client as not eligible for Customer Match
+// SetDataSourceCustomerMatch: Save a client's Customer Match choice
 //
 // PUT /clients/{client}/data-sources/{data_source}/customer-match
 //
-// Params: client, data_source, not_eligible.
+// Params: client, data_source, terms, not_eligible.
 func (c *AdminClient) SetDataSourceCustomerMatch(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/data-sources/{data_source}/customer-match", PathParams: []string{"client", "data_source"}, Body: []string{"not_eligible"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/data-sources/{data_source}/customer-match", PathParams: []string{"client", "data_source"}, Body: []string{"terms", "not_eligible"}}, params, opts...)
 }
 
 // SaveDataSourceMappings: Save a data source's accounts and website links
@@ -4820,6 +4829,24 @@ func (c *AdminClient) TestOptimizerPageSpeed(ctx context.Context, params Params,
 	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/optimizer/sites/{website}/speed/test", PathParams: []string{"client", "website"}, Body: []string{"page"}, TakesKey: true}, params, opts...)
 }
 
+// GetOptimizerRivalSpeed: Compare speed with the pages ranking above you
+//
+// GET /clients/{client}/optimizer/sites/{website}/speed/rivals
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetOptimizerRivalSpeed(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/optimizer/sites/{website}/speed/rivals", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// CompareOptimizerRivalSpeed: Compare speed with the pages above you now
+//
+// POST /clients/{client}/optimizer/sites/{website}/speed/rivals
+//
+// Params: client, website.
+func (c *AdminClient) CompareOptimizerRivalSpeed(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/optimizer/sites/{website}/speed/rivals", PathParams: []string{"client", "website"}, TakesKey: true}, params, opts...)
+}
+
 // ListOptimizerFixes: List the fixes applied to a website
 //
 // GET /clients/{client}/optimizer/sites/{website}/fixes
@@ -7096,9 +7123,9 @@ func (c *AdminClient) SeoAiMentions(ctx context.Context, params Params, opts ...
 //
 // POST /clients/{client}/seo/keyword-ideas
 //
-// Params: client, seed, kind, domain, min_volume, max_volume, min_difficulty, max_difficulty, min_cpc, max_cpc, intent, serp_feature, min_words, max_words, include, exclude, limit, location_code, language_code, project_id, confirm.
+// Params: client, seed, kind, domain, min_volume, max_volume, min_difficulty, max_difficulty, min_cpc, max_cpc, intent, serp_feature, min_words, max_words, include, exclude, easy_win, limit, location_code, language_code, project_id, confirm.
 func (c *AdminClient) SeoKeywordIdeas(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/seo/keyword-ideas", PathParams: []string{"client"}, Body: []string{"seed", "kind", "domain", "min_volume", "max_volume", "min_difficulty", "max_difficulty", "min_cpc", "max_cpc", "intent", "serp_feature", "min_words", "max_words", "include", "exclude", "limit", "location_code", "language_code", "project_id", "confirm"}, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/seo/keyword-ideas", PathParams: []string{"client"}, Body: []string{"seed", "kind", "domain", "min_volume", "max_volume", "min_difficulty", "max_difficulty", "min_cpc", "max_cpc", "intent", "serp_feature", "min_words", "max_words", "include", "exclude", "easy_win", "limit", "location_code", "language_code", "project_id", "confirm"}, TakesKey: true}, params, opts...)
 }
 
 // SeoSerp: Live search results
@@ -7243,6 +7270,33 @@ func (c *AdminClient) SeoLinkChanges(ctx context.Context, params Params, opts ..
 // Params: client, domain, limit, project_id, confirm.
 func (c *AdminClient) SeoBrokenBacklinks(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/seo/broken-backlinks", PathParams: []string{"client"}, Body: []string{"domain", "limit", "project_id", "confirm"}, TakesKey: true}, params, opts...)
+}
+
+// SeoBrokenLinkedPages: Broken linked pages
+//
+// GET /clients/{client}/seo/broken-linked-pages
+//
+// Params: client, project_id, site_id, month, fields.
+func (c *AdminClient) SeoBrokenLinkedPages(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/seo/broken-linked-pages", PathParams: []string{"client"}, Query: []string{"project_id", "site_id", "month", "fields"}}, params, opts...)
+}
+
+// SeoSpeedRivals: Pages above you
+//
+// GET /clients/{client}/seo/speed-rivals
+//
+// Params: client, project_id, site_id, fields.
+func (c *AdminClient) SeoSpeedRivals(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/seo/speed-rivals", PathParams: []string{"client"}, Query: []string{"project_id", "site_id", "fields"}}, params, opts...)
+}
+
+// SeoCheckBrokenLinkedPages: Check broken linked pages again
+//
+// POST /clients/{client}/seo/check-broken-linked-pages
+//
+// Params: client, project_id.
+func (c *AdminClient) SeoCheckBrokenLinkedPages(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/seo/check-broken-linked-pages", PathParams: []string{"client"}, Body: []string{"project_id"}, TakesKey: true}, params, opts...)
 }
 
 // SeoBacklinkGap: Backlink gap

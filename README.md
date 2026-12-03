@@ -6,14 +6,14 @@ The official Go SDK for the two Metric Sensei APIs:
   the paid services' operations;
 - the **API/MCP Gateway** (`GatewayClient`): a client's connected data, read through tools.
 
-It is generated from the APIs' own contracts (Admin API 2026-11-30, gateway
+It is generated from the APIs' own contracts (Admin API 2026-12-03, gateway
 2026-11-21), so every operation has a method named after it (`list_clients` is `ListClients`),
 and it pins those versions so an API change never surprises your code. No dependencies beyond the standard
 library. Go 1.26 or newer.
 
 ## Install
 
-    go get github.com/mycrom-systems/metricsensei-go@v1.20261130.5
+    go get github.com/mycrom-systems/metricsensei-go@v1.20261203.0
 
 ## Five-minute quickstart
 
@@ -76,7 +76,7 @@ library. Go 1.26 or newer.
   function returning a fresh one for each call). A retired credential is answered `401 key_retired`. The
   gateway also gets `Metric-Sensei-Client` from `Client` (a key limited to one client may leave it out).
 - **Versions.** Each client sends `Metric-Sensei-Version` with the version this SDK was generated for.
-  `Version: "2026-11-30"` pins a version explicitly, `Version: "latest"` follows the latest. Each API
+  `Version: "2026-12-03"` pins a version explicitly, `Version: "latest"` follows the latest. Each API
   lists the versions it still serves at `/versions` (for example https://api.metricsensei.com/versions).
 - **Errors.** Every failure is a `*metricsensei.APIError` with the API's own fields (`Status`, `Code`,
   `Message`, `RequestID`, `Field`, `Retryable`, `Kind()`) or a `*metricsensei.ConnectionError`.

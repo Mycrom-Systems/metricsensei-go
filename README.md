@@ -13,7 +13,7 @@ library. Go 1.26 or newer.
 
 ## Install
 
-    go get github.com/mycrom-systems/metricsensei-go@v1.20261203.0
+    go get github.com/mycrom-systems/metricsensei-go@v1.20261203.1
 
 ## Five-minute quickstart
 

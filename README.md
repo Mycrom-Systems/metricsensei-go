@@ -7,13 +7,13 @@ The official Go SDK for the two Metric Sensei APIs:
 - the **API/MCP Gateway** (`GatewayClient`): a client's connected data, read through tools.
 
 It is generated from the APIs' own contracts (Admin API 2026-12-03, gateway
-2026-11-21), so every operation has a method named after it (`list_clients` is `ListClients`),
+2026-12-05), so every operation has a method named after it (`list_clients` is `ListClients`),
 and it pins those versions so an API change never surprises your code. No dependencies beyond the standard
 library. Go 1.26 or newer.
 
 ## Install
 
-    go get github.com/mycrom-systems/metricsensei-go@v1.20261203.4
+    go get github.com/mycrom-systems/metricsensei-go@v1.20261205.0
 
 ## Five-minute quickstart
 

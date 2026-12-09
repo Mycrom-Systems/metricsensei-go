@@ -28,7 +28,7 @@ const (
 	ClientHeader      = "Metric-Sensei-Client"
 	IdempotencyHeader = "Idempotency-Key"
 	// SDKVersion is the version of this package.
-	SDKVersion = "2026.1205.8"
+	SDKVersion = "2026.1205.9"
 	// maxRetryWait caps one wait between tries, whatever Retry-After says.
 	maxRetryWait = time.Minute
 )

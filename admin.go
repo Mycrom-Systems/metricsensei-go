@@ -1633,6 +1633,24 @@ func (c *AdminClient) RunDataSourceSetupChecks(ctx context.Context, params Param
 	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sources/{data_source}/setup-checks/run", PathParams: []string{"client", "data_source"}, TakesKey: true}, params, opts...)
 }
 
+// MarkSetupCheckDone: Mark a setup check problem as done
+//
+// POST /clients/{client}/data-sources/{data_source}/setup-checks/done
+//
+// Params: client, data_source, check, connection, target.
+func (c *AdminClient) MarkSetupCheckDone(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sources/{data_source}/setup-checks/done", PathParams: []string{"client", "data_source"}, Body: []string{"check", "connection", "target"}, TakesKey: true}, params, opts...)
+}
+
+// ShowSetupCheckAgain: Show a problem marked as done again
+//
+// POST /clients/{client}/data-sources/{data_source}/setup-checks/show-again
+//
+// Params: client, data_source, check, connection, target.
+func (c *AdminClient) ShowSetupCheckAgain(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sources/{data_source}/setup-checks/show-again", PathParams: []string{"client", "data_source"}, Body: []string{"check", "connection", "target"}, TakesKey: true}, params, opts...)
+}
+
 // SyncLiveEvents: Check a data source's webhooks now
 //
 // POST /clients/{client}/data-sources/{data_source}/live-events/sync
@@ -8690,18 +8708,18 @@ func (c *AdminClient) NmsClearAlarm(ctx context.Context, params Params, opts ...
 //
 // POST /clients/{client}/nms/save-location
 //
-// Params: client, body.
+// Params: client, location_id, name, networks, timezone, update_window, notes, ports, cpu, refuse_inspected, discovery.
 func (c *AdminClient) NmsSaveLocation(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-location", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-location", PathParams: []string{"client"}, Body: []string{"location_id", "name", "networks", "timezone", "update_window", "notes", "ports", "cpu", "refuse_inspected", "discovery"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteLocation: Network Monitoring: delete location
 //
 // POST /clients/{client}/nms/delete-location
 //
-// Params: client, body.
+// Params: client, location_id.
 func (c *AdminClient) NmsDeleteLocation(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-location", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-location", PathParams: []string{"client"}, Body: []string{"location_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsCollectorSetupCode: Network Monitoring: collector setup code
@@ -8780,18 +8798,18 @@ func (c *AdminClient) NmsCollectorIds(ctx context.Context, params Params, opts .
 //
 // POST /clients/{client}/nms/save-device
 //
-// Params: client, body.
+// Params: client, node_id, ip, label, location_id, probe, checks, snmp_profile, credentials, vendor, type, model, tags, notes, parent_id, eos_date, eol_date, expect_minutes, detect_id, accept, probe_locations, probe_rule.
 func (c *AdminClient) NmsSaveDevice(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-device", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-device", PathParams: []string{"client"}, Body: []string{"node_id", "ip", "label", "location_id", "probe", "checks", "snmp_profile", "credentials", "vendor", "type", "model", "tags", "notes", "parent_id", "eos_date", "eol_date", "expect_minutes", "detect_id", "accept", "probe_locations", "probe_rule"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteDevice: Network Monitoring: delete device
 //
 // POST /clients/{client}/nms/delete-device
 //
-// Params: client, body.
+// Params: client, node_id.
 func (c *AdminClient) NmsDeleteDevice(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-device", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-device", PathParams: []string{"client"}, Body: []string{"node_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDetectWatch: Network Monitoring: detect watch
@@ -8834,36 +8852,36 @@ func (c *AdminClient) NmsAssignLogin(ctx context.Context, params Params, opts ..
 //
 // POST /clients/{client}/nms/save-monitor
 //
-// Params: client, body.
+// Params: client, monitor_id, label, checks, paused, tags, probe_locations, probe_rule.
 func (c *AdminClient) NmsSaveMonitor(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-monitor", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-monitor", PathParams: []string{"client"}, Body: []string{"monitor_id", "label", "checks", "paused", "tags", "probe_locations", "probe_rule"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteMonitor: Network Monitoring: delete monitor
 //
 // POST /clients/{client}/nms/delete-monitor
 //
-// Params: client, body.
+// Params: client, monitor_id.
 func (c *AdminClient) NmsDeleteMonitor(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-monitor", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-monitor", PathParams: []string{"client"}, Body: []string{"monitor_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsSaveGroup: Network Monitoring: save group
 //
 // POST /clients/{client}/nms/save-group
 //
-// Params: client, body.
+// Params: client, group_id, name, description, devices, match, probe_locations, probe_rule.
 func (c *AdminClient) NmsSaveGroup(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-group", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-group", PathParams: []string{"client"}, Body: []string{"group_id", "name", "description", "devices", "match", "probe_locations", "probe_rule"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteGroup: Network Monitoring: delete group
 //
 // POST /clients/{client}/nms/delete-group
 //
-// Params: client, body.
+// Params: client, group_id.
 func (c *AdminClient) NmsDeleteGroup(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-group", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-group", PathParams: []string{"client"}, Body: []string{"group_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsListSnmpProfiles: Network Monitoring: list snmp profiles
@@ -8879,54 +8897,54 @@ func (c *AdminClient) NmsListSnmpProfiles(ctx context.Context, params Params, op
 //
 // POST /clients/{client}/nms/save-snmp-profile
 //
-// Params: client, body.
+// Params: client, profile_id, name, version, port, timeout, retries, community, username, level, auth_protocol, priv_protocol, auth_password, priv_password.
 func (c *AdminClient) NmsSaveSnmpProfile(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-snmp-profile", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-snmp-profile", PathParams: []string{"client"}, Body: []string{"profile_id", "name", "version", "port", "timeout", "retries", "community", "username", "level", "auth_protocol", "priv_protocol", "auth_password", "priv_password"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteSnmpProfile: Network Monitoring: delete snmp profile
 //
 // POST /clients/{client}/nms/delete-snmp-profile
 //
-// Params: client, body.
+// Params: client, profile_id.
 func (c *AdminClient) NmsDeleteSnmpProfile(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-snmp-profile", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-snmp-profile", PathParams: []string{"client"}, Body: []string{"profile_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsSaveEventRule: Network Monitoring: save event rule
 //
 // POST /clients/{client}/nms/save-event-rule
 //
-// Params: client, body.
+// Params: client, rule_id, name, match, action, severity, clears, enabled.
 func (c *AdminClient) NmsSaveEventRule(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-event-rule", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-event-rule", PathParams: []string{"client"}, Body: []string{"rule_id", "name", "match", "action", "severity", "clears", "enabled"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteEventRule: Network Monitoring: delete event rule
 //
 // POST /clients/{client}/nms/delete-event-rule
 //
-// Params: client, body.
+// Params: client, rule_id.
 func (c *AdminClient) NmsDeleteEventRule(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-event-rule", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-event-rule", PathParams: []string{"client"}, Body: []string{"rule_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsSaveThreshold: Network Monitoring: save threshold
 //
 // POST /clients/{client}/nms/save-threshold
 //
-// Params: client, body.
+// Params: client, threshold_id, name, metric, mode, op, value, rearm, samples, severity, enabled, direction, sensitivity, baseline_days, scope.
 func (c *AdminClient) NmsSaveThreshold(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-threshold", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-threshold", PathParams: []string{"client"}, Body: []string{"threshold_id", "name", "metric", "mode", "op", "value", "rearm", "samples", "severity", "enabled", "direction", "sensitivity", "baseline_days", "scope"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteThreshold: Network Monitoring: delete threshold
 //
 // POST /clients/{client}/nms/delete-threshold
 //
-// Params: client, body.
+// Params: client, threshold_id.
 func (c *AdminClient) NmsDeleteThreshold(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-threshold", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-threshold", PathParams: []string{"client"}, Body: []string{"threshold_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsListCredentials: Network Monitoring: list credentials
@@ -9023,45 +9041,45 @@ func (c *AdminClient) NmsListRules(ctx context.Context, params Params, opts ...R
 //
 // POST /clients/{client}/nms/save-rule
 //
-// Params: client, body.
+// Params: client, rule_id, name, enabled, match, delay_minutes, steps, notify_clear.
 func (c *AdminClient) NmsSaveRule(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-rule", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-rule", PathParams: []string{"client"}, Body: []string{"rule_id", "name", "enabled", "match", "delay_minutes", "steps", "notify_clear"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteRule: Network Monitoring: delete rule
 //
 // POST /clients/{client}/nms/delete-rule
 //
-// Params: client, body.
+// Params: client, rule_id.
 func (c *AdminClient) NmsDeleteRule(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-rule", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-rule", PathParams: []string{"client"}, Body: []string{"rule_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsSaveMaintenance: Network Monitoring: save maintenance
 //
 // POST /clients/{client}/nms/save-maintenance
 //
-// Params: client, body.
+// Params: client, window_id, name, start, minutes, timezone, repeat, weekdays, scope.
 func (c *AdminClient) NmsSaveMaintenance(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-maintenance", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-maintenance", PathParams: []string{"client"}, Body: []string{"window_id", "name", "start", "minutes", "timezone", "repeat", "weekdays", "scope"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteMaintenance: Network Monitoring: delete maintenance
 //
 // POST /clients/{client}/nms/delete-maintenance
 //
-// Params: client, body.
+// Params: client, window_id.
 func (c *AdminClient) NmsDeleteMaintenance(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-maintenance", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-maintenance", PathParams: []string{"client"}, Body: []string{"window_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsSaveSettings: Network Monitoring: save settings
 //
 // POST /clients/{client}/nms/save-settings
 //
-// Params: client, body.
+// Params: client, auto_websites, auto_sources, retention_days, traps, syslog, syslog_max_severity, flows, events_per_device_per_minute, topology_every_hours, config_backup_hours, default_credentials, temperature_unit, hardware_alarms, storage_alarms, threat_scan_ports, threat_sweep_hosts, threat_out_mb, public_hidden_sites, probe_locations, probe_rule.
 func (c *AdminClient) NmsSaveSettings(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-settings", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-settings", PathParams: []string{"client"}, Body: []string{"auto_websites", "auto_sources", "retention_days", "traps", "syslog", "syslog_max_severity", "flows", "events_per_device_per_minute", "topology_every_hours", "config_backup_hours", "default_credentials", "temperature_unit", "hardware_alarms", "storage_alarms", "threat_scan_ports", "threat_sweep_hosts", "threat_out_mb", "public_hidden_sites", "probe_locations", "probe_rule"}, TakesKey: true}, params, opts...)
 }
 
 // NmsGetContact: Network Monitoring: get contact
@@ -9077,9 +9095,9 @@ func (c *AdminClient) NmsGetContact(ctx context.Context, params Params, opts ...
 //
 // POST /clients/{client}/nms/save-contact
 //
-// Params: client, body.
+// Params: client, email, email_on, sms_on.
 func (c *AdminClient) NmsSaveContact(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-contact", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-contact", PathParams: []string{"client"}, Body: []string{"email", "email_on", "sms_on"}, TakesKey: true}, params, opts...)
 }
 
 // NmsLogSearch: Network Monitoring: log search
@@ -9959,27 +9977,27 @@ func (c *AdminClient) NmsExtscanWatchSettings(ctx context.Context, params Params
 //
 // POST /clients/{client}/nms/save-status-page
 //
-// Params: client, body.
+// Params: client, page_id, title, intro, components, subscribe, history, logo, accent, website, slug, domain, indexable.
 func (c *AdminClient) NmsSaveStatusPage(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-status-page", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-status-page", PathParams: []string{"client"}, Body: []string{"page_id", "title", "intro", "components", "subscribe", "history", "logo", "accent", "website", "slug", "domain", "indexable"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteStatusPage: Network Monitoring: delete status page
 //
 // POST /clients/{client}/nms/delete-status-page
 //
-// Params: client, body.
+// Params: client, page_id.
 func (c *AdminClient) NmsDeleteStatusPage(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-status-page", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/delete-status-page", PathParams: []string{"client"}, Body: []string{"page_id"}, TakesKey: true}, params, opts...)
 }
 
 // NmsSaveStatusIncident: Network Monitoring: save status incident
 //
 // POST /clients/{client}/nms/save-status-incident
 //
-// Params: client, body.
+// Params: client, page_id, incident_id, title, status, message, component_ids.
 func (c *AdminClient) NmsSaveStatusIncident(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-status-incident", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-status-incident", PathParams: []string{"client"}, Body: []string{"page_id", "incident_id", "title", "status", "message", "component_ids"}, TakesKey: true}, params, opts...)
 }
 
 // NmsStatusPageSubscribers: Network Monitoring: status page subscribers
@@ -10013,9 +10031,9 @@ func (c *AdminClient) NmsDiscoveryPreview(ctx context.Context, params Params, op
 //
 // POST /clients/{client}/nms/save-sla-targets
 //
-// Params: client, body.
+// Params: client, default, groups, devices.
 func (c *AdminClient) NmsSaveSlaTargets(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-sla-targets", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-sla-targets", PathParams: []string{"client"}, Body: []string{"default", "groups", "devices"}, TakesKey: true}, params, opts...)
 }
 
 // NmsConfigGold: Network Monitoring: config gold

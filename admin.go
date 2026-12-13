@@ -128,9 +128,9 @@ func (c *AdminClient) GetMyNotifications(ctx context.Context, params Params, opt
 //
 // PUT /me/notifications
 //
-// Params: setup_digest, maintenance, change_notices.
+// Params: setup_digest, maintenance, change_notices, task_emails.
 func (c *AdminClient) SetMyNotifications(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/me/notifications", Body: []string{"setup_digest", "maintenance", "change_notices"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/me/notifications", Body: []string{"setup_digest", "maintenance", "change_notices", "task_emails"}}, params, opts...)
 }
 
 // GetSetupChecksOverview: Setup problems per client
@@ -686,6 +686,15 @@ func (c *AdminClient) GetClientSummary(ctx context.Context, params Params, opts 
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/summary", PathParams: []string{"client"}, Query: []string{"tiles", "lazy", "fields"}}, params, opts...)
 }
 
+// GetClientAiServices: See a client's AI Services and this month's AI usage
+//
+// GET /clients/{client}/ai-services
+//
+// Params: client, fields.
+func (c *AdminClient) GetClientAiServices(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/ai-services", PathParams: []string{"client"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // GetClientCurrentUsage: See a client's use of its agency's allowances this month
 //
 // GET /clients/{client}/billing/current-usage
@@ -781,13 +790,13 @@ func (c *AdminClient) GetDataSourceUsage(ctx context.Context, params Params, opt
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/data-sources/{data_source}/usage", PathParams: []string{"client", "data_source"}, Query: []string{"fields"}}, params, opts...)
 }
 
-// StartDataSourceSignIn: Start a Google, Facebook, Microsoft, Salesforce, RingCentral, Mailchimp, Amazon, Walmart, QuickBooks, Formstack, Faire, TikTok, X, Vimeo, LinkedIn, Pinterest, Snapchat or Reddit sign-in, or a Shopify, HubSpot, Gorgias or Klaviyo install, for a data source
+// StartDataSourceSignIn: Start a Google, Facebook, Microsoft, Salesforce, RingCentral, Mailchimp, Amazon, Walmart, QuickBooks, Formstack, Typeform, Faire, TikTok, X, Vimeo, LinkedIn, Pinterest, Snapchat or Reddit sign-in, or a Shopify, HubSpot, Gorgias or Klaviyo install, for a data source
 //
 // POST /clients/{client}/data-sources/{data_source}/sign-in
 //
-// Params: client, data_source, type, label, description, uses, write, write_uses, conversions, drafts, shop, domain, region, login, my_domain, tracking.
+// Params: client, data_source, type, label, description, uses, write, write_uses, conversions, drafts, audiences, shop, domain, region, login, my_domain, tracking.
 func (c *AdminClient) StartDataSourceSignIn(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sources/{data_source}/sign-in", PathParams: []string{"client", "data_source"}, Body: []string{"type", "label", "description", "uses", "write", "write_uses", "conversions", "drafts", "shop", "domain", "region", "login", "my_domain", "tracking"}, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sources/{data_source}/sign-in", PathParams: []string{"client", "data_source"}, Body: []string{"type", "label", "description", "uses", "write", "write_uses", "conversions", "drafts", "audiences", "shop", "domain", "region", "login", "my_domain", "tracking"}, TakesKey: true}, params, opts...)
 }
 
 // GetSourceApp: Whether a data source's Metric Sensei app is installed and up to date
@@ -1267,6 +1276,128 @@ func (c *AdminClient) IterFileImportRuns(ctx context.Context, params Params, opt
 	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
 		return c.ListFileImportRuns(ctx, p, opts...)
 	}, "", params)
+}
+
+// ListOfflineMediaImports: An Offline media source's imported spot logs
+//
+// GET /clients/{client}/data-sources/{data_source}/offline-media
+//
+// Params: client, data_source, fields, limit, cursor.
+func (c *AdminClient) ListOfflineMediaImports(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/data-sources/{data_source}/offline-media", PathParams: []string{"client", "data_source"}, Query: []string{"fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterOfflineMediaImports walks every item of ListOfflineMediaImports, fetching page after page.
+func (c *AdminClient) IterOfflineMediaImports(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListOfflineMediaImports(ctx, p, opts...)
+	}, "", params)
+}
+
+// PodscribeStatus: A Podscribe source's health, import and campaigns
+//
+// GET /clients/{client}/data-sources/{data_source}/podscribe
+//
+// Params: client, data_source, fields.
+func (c *AdminClient) PodscribeStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/data-sources/{data_source}/podscribe", PathParams: []string{"client", "data_source"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// PreviewOfflineMediaFile: Read a spot log file and show what would be imported
+//
+// POST /clients/{client}/data-sources/{data_source}/offline-media/preview
+//
+// Params: client, data_source, file_name, file, preset, mapping, options.
+func (c *AdminClient) PreviewOfflineMediaFile(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sources/{data_source}/offline-media/preview", PathParams: []string{"client", "data_source"}, Body: []string{"file_name", "file", "preset", "mapping", "options"}}, params, opts...)
+}
+
+// ImportOfflineMediaFile: Import a spot log file
+//
+// POST /clients/{client}/data-sources/{data_source}/offline-media/imports
+//
+// Params: client, data_source, file_name, file, preset, mapping, options.
+func (c *AdminClient) ImportOfflineMediaFile(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sources/{data_source}/offline-media/imports", PathParams: []string{"client", "data_source"}, Body: []string{"file_name", "file", "preset", "mapping", "options"}, TakesKey: true}, params, opts...)
+}
+
+// DeleteOfflineMediaImport: Delete an imported spot log
+//
+// DELETE /clients/{client}/data-sources/{data_source}/offline-media/imports/{import}
+//
+// Params: client, data_source, import.
+func (c *AdminClient) DeleteOfflineMediaImport(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/clients/{client}/data-sources/{data_source}/offline-media/imports/{import}", PathParams: []string{"client", "data_source", "import"}}, params, opts...)
+}
+
+// ListMailDrops: The client's direct mail drops
+//
+// GET /clients/{client}/mail-drops
+//
+// Params: client, fields, limit, cursor.
+func (c *AdminClient) ListMailDrops(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/mail-drops", PathParams: []string{"client"}, Query: []string{"fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterMailDrops walks every item of ListMailDrops, fetching page after page.
+func (c *AdminClient) IterMailDrops(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListMailDrops(ctx, p, opts...)
+	}, "", params)
+}
+
+// StartMailDrop: Start a direct mail drop
+//
+// POST /clients/{client}/mail-drops
+//
+// Params: client, body.
+func (c *AdminClient) StartMailDrop(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/mail-drops", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+}
+
+// GetMailDrop: One direct mail drop
+//
+// GET /clients/{client}/mail-drops/{drop}
+//
+// Params: client, drop, fields.
+func (c *AdminClient) GetMailDrop(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/mail-drops/{drop}", PathParams: []string{"client", "drop"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// DeleteMailDrop: Delete a direct mail drop
+//
+// DELETE /clients/{client}/mail-drops/{drop}
+//
+// Params: client, drop.
+func (c *AdminClient) DeleteMailDrop(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/clients/{client}/mail-drops/{drop}", PathParams: []string{"client", "drop"}}, params, opts...)
+}
+
+// UploadMailRows: Send one part of a mail drop's list
+//
+// POST /clients/{client}/mail-drops/{drop}/rows
+//
+// Params: client, drop, body.
+func (c *AdminClient) UploadMailRows(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/mail-drops/{drop}/rows", PathParams: []string{"client", "drop"}, WholeBody: true, TakesKey: true}, params, opts...)
+}
+
+// FinishMailDrop: Finish uploading a mail drop
+//
+// POST /clients/{client}/mail-drops/{drop}/finish
+//
+// Params: client, drop, body.
+func (c *AdminClient) FinishMailDrop(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/mail-drops/{drop}/finish", PathParams: []string{"client", "drop"}, WholeBody: true, TakesKey: true}, params, opts...)
+}
+
+// ConfirmMailDrop: Confirm a Lob campaign was mailed only to past customers
+//
+// POST /clients/{client}/mail-drops/{drop}/confirm
+//
+// Params: client, drop, body.
+func (c *AdminClient) ConfirmMailDrop(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/mail-drops/{drop}/confirm", PathParams: []string{"client", "drop"}, WholeBody: true, TakesKey: true}, params, opts...)
 }
 
 // GetNetsuiteSetup: Where a NetSuite data source's setup stands, with its certificates
@@ -2102,6 +2233,33 @@ func (c *AdminClient) SetBillingPlan(ctx context.Context, params Params, opts ..
 	return c.Call(ctx, Spec{Method: "PUT", Path: "/agencies/{agency}/plan", PathParams: []string{"agency"}, Body: []string{"plan"}}, params, opts...)
 }
 
+// SetAgencyRunawayLimit: Set the agency's AI requests a minute per client
+//
+// PUT /agencies/{agency}/runaway-limit
+//
+// Params: agency, per_minute.
+func (c *AdminClient) SetAgencyRunawayLimit(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/agencies/{agency}/runaway-limit", PathParams: []string{"agency"}, Body: []string{"per_minute"}}, params, opts...)
+}
+
+// SetAgencyAiNewClients: Choose whether new clients start with AI Services on
+//
+// PUT /agencies/{agency}/ai-new-clients
+//
+// Params: agency, on.
+func (c *AdminClient) SetAgencyAiNewClients(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/agencies/{agency}/ai-new-clients", PathParams: []string{"agency"}, Body: []string{"on"}}, params, opts...)
+}
+
+// GetAgencyAiUsage: See this month's AI Services usage across the agency's clients
+//
+// GET /agencies/{agency}/ai-usage
+//
+// Params: agency, fields.
+func (c *AdminClient) GetAgencyAiUsage(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/agencies/{agency}/ai-usage", PathParams: []string{"agency"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // UpgradeAgency: Upgrade a single-customer account to an agency account
 //
 // POST /agencies/{agency}/upgrade
@@ -2202,6 +2360,24 @@ func (c *AdminClient) SetClientService(ctx context.Context, params Params, opts 
 // Params: client, labels, assignees.
 func (c *AdminClient) SetClientLabels(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/labels", PathParams: []string{"client"}, Body: []string{"labels", "assignees"}}, params, opts...)
+}
+
+// GetClientBenchmarks: The client's industry and whether it is in the industry benchmarks
+//
+// GET /clients/{client}/benchmarks
+//
+// Params: client, fields.
+func (c *AdminClient) GetClientBenchmarks(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/benchmarks", PathParams: []string{"client"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// SetClientBenchmarks: Set the client's industry, or leave it out of the industry benchmarks
+//
+// PUT /clients/{client}/benchmarks
+//
+// Params: client, industry, included.
+func (c *AdminClient) SetClientBenchmarks(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/benchmarks", PathParams: []string{"client"}, Body: []string{"industry", "included"}}, params, opts...)
 }
 
 // RequestClientService: Ask the client's agency to turn a paid service on
@@ -2409,6 +2585,15 @@ func (c *AdminClient) DeleteTrackedSite(ctx context.Context, params Params, opts
 	return c.Call(ctx, Spec{Method: "DELETE", Path: "/clients/{client}/tracked-sites/{website}", PathParams: []string{"client", "website"}}, params, opts...)
 }
 
+// GetBrowserHealth: How well each browser and version is measured on a website
+//
+// GET /clients/{client}/tracked-sites/{website}/browsers
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetBrowserHealth(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/browsers", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // GetTrackedSiteSetup: A website's setup checklist, which ticks itself
 //
 // GET /clients/{client}/tracked-sites/{website}/setup
@@ -2416,6 +2601,15 @@ func (c *AdminClient) DeleteTrackedSite(ctx context.Context, params Params, opts
 // Params: client, website, fields.
 func (c *AdminClient) GetTrackedSiteSetup(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/setup", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// GetMatchAccuracy: How accurately the website recognises returning visitors by their device signals
+//
+// GET /clients/{client}/tracked-sites/{website}/match-accuracy
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetMatchAccuracy(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/match-accuracy", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
 }
 
 // ListTrackedSiteTestEvents: The last test-mode visits on a website (Live Inspector)
@@ -2432,6 +2626,15 @@ func (c *AdminClient) IterTrackedSiteTestEvents(ctx context.Context, params Para
 	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
 		return c.ListTrackedSiteTestEvents(ctx, p, opts...)
 	}, "", params)
+}
+
+// GetTrackingStrength: How much of a website's visitors, ad clicks and orders tracking can still see
+//
+// GET /clients/{client}/tracked-sites/{website}/strength
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetTrackingStrength(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/strength", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
 }
 
 // ScanWebsitePage: What a website's home page shows about its set-up
@@ -2459,6 +2662,31 @@ func (c *AdminClient) MatchTrackedSiteLinks(ctx context.Context, params Params, 
 // Params: client, website, fields.
 func (c *AdminClient) GetAdLiftOptions(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/ad-lift/options", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// GetCrossDeviceStatus: Whether the website's touch paths join a buyer's other devices, and why not
+//
+// GET /clients/{client}/tracked-sites/{website}/cross-device
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetCrossDeviceStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/cross-device", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// ListCrossDeviceStatus: Every website of the client with its cross-device paths setting and status
+//
+// GET /clients/{client}/cross-device
+//
+// Params: client, fields, limit, cursor.
+func (c *AdminClient) ListCrossDeviceStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/cross-device", PathParams: []string{"client"}, Query: []string{"fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterCrossDeviceStatus walks every item of ListCrossDeviceStatus, fetching page after page.
+func (c *AdminClient) IterCrossDeviceStatus(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListCrossDeviceStatus(ctx, p, opts...)
+	}, "websites", params)
 }
 
 // GetTrackingDomain: A website's custom tracking domain and its status
@@ -2513,6 +2741,24 @@ func (c *AdminClient) GetAttribution(ctx context.Context, params Params, opts ..
 // Params: client, id_scope, retention_months, link_sources, google_call_matching.
 func (c *AdminClient) UpdateAttributionSettings(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/attribution/settings", PathParams: []string{"client"}, Body: []string{"id_scope", "retention_months", "link_sources", "google_call_matching"}}, params, opts...)
+}
+
+// GetOfflineMediaMarkets: The client's TV and radio markets
+//
+// GET /clients/{client}/offline-media/markets
+//
+// Params: client, fields.
+func (c *AdminClient) GetOfflineMediaMarkets(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/offline-media/markets", PathParams: []string{"client"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// SetOfflineMediaMarkets: Replace the client's TV and radio markets
+//
+// PUT /clients/{client}/offline-media/markets
+//
+// Params: client, markets.
+func (c *AdminClient) SetOfflineMediaMarkets(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/offline-media/markets", PathParams: []string{"client"}, Body: []string{"markets"}}, params, opts...)
 }
 
 // GetMarketingStream: See an Amazon Ads data source's Marketing Stream
@@ -2765,9 +3011,36 @@ func (c *AdminClient) GetTagRules(ctx context.Context, params Params, opts ...Re
 //
 // PUT /clients/{client}/attribution/tag-rules
 //
-// Params: client, lowercase, standard, default_channels, values, channels.
+// Params: client, lowercase, standard, default_channels, channel_windows, codes, landing_channels, code_mode, values, channels.
 func (c *AdminClient) UpdateTagRules(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/attribution/tag-rules", PathParams: []string{"client"}, Body: []string{"lowercase", "standard", "default_channels", "values", "channels"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/attribution/tag-rules", PathParams: []string{"client"}, Body: []string{"lowercase", "standard", "default_channels", "channel_windows", "codes", "landing_channels", "code_mode", "values", "channels"}}, params, opts...)
+}
+
+// TestTagCode: Test which code rule a discount code meets
+//
+// POST /clients/{client}/attribution/tag-rules/test-code
+//
+// Params: client, code, rules.
+func (c *AdminClient) TestTagCode(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/attribution/tag-rules/test-code", PathParams: []string{"client"}, Body: []string{"code", "rules"}, TakesKey: true}, params, opts...)
+}
+
+// GetEnteredCosts: Entered marketing costs
+//
+// GET /clients/{client}/attribution/entered-costs
+//
+// Params: client, fields.
+func (c *AdminClient) GetEnteredCosts(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/attribution/entered-costs", PathParams: []string{"client"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// UpdateEnteredCosts: Replace the entered marketing costs
+//
+// PUT /clients/{client}/attribution/entered-costs
+//
+// Params: client, add, costs.
+func (c *AdminClient) UpdateEnteredCosts(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/attribution/entered-costs", PathParams: []string{"client"}, Body: []string{"add", "costs"}}, params, opts...)
 }
 
 // RestoreTagRules: Bring back an older version of the tag rules
@@ -2846,9 +3119,9 @@ func (c *AdminClient) AskDocs(ctx context.Context, params Params, opts ...Reques
 //
 // POST /clients/{client}/attribution/links/build
 //
-// Params: client, url, source, medium, campaign, term, content, save, name.
+// Params: client, url, source, medium, campaign, term, content, save, name, vanity_path.
 func (c *AdminClient) BuildUtmLink(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/attribution/links/build", PathParams: []string{"client"}, Body: []string{"url", "source", "medium", "campaign", "term", "content", "save", "name"}, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/attribution/links/build", PathParams: []string{"client"}, Body: []string{"url", "source", "medium", "campaign", "term", "content", "save", "name", "vanity_path"}, TakesKey: true}, params, opts...)
 }
 
 // ListUtmLinks: Saved campaign links
@@ -2876,6 +3149,15 @@ func (c *AdminClient) DeleteUtmLink(ctx context.Context, params Params, opts ...
 	return c.Call(ctx, Spec{Method: "DELETE", Path: "/clients/{client}/attribution/links/{link}", PathParams: []string{"client", "link"}}, params, opts...)
 }
 
+// GetSiteShopifyMatch: A Shopify store's signed-in customer matching and cart token
+//
+// GET /clients/{client}/tracked-sites/{website}/shopify-match
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetSiteShopifyMatch(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/shopify-match", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // GetSiteProxy: Whether a website has first-party mode on (never the key)
 //
 // GET /clients/{client}/tracked-sites/{website}/proxy
@@ -2889,9 +3171,9 @@ func (c *AdminClient) GetSiteProxy(ctx context.Context, params Params, opts ...R
 //
 // PUT /clients/{client}/tracked-sites/{website}/proxy
 //
-// Params: client, website, path.
+// Params: client, website, path, relay.
 func (c *AdminClient) EnableSiteProxy(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/tracked-sites/{website}/proxy", PathParams: []string{"client", "website"}, Body: []string{"path"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/tracked-sites/{website}/proxy", PathParams: []string{"client", "website"}, Body: []string{"path", "relay"}}, params, opts...)
 }
 
 // DisableSiteProxy: Turn off first-party mode
@@ -3269,7 +3551,7 @@ func (c *AdminClient) IterDashboardAlerts(ctx context.Context, params Params, op
 	}, "", params)
 }
 
-// CreateDashboardAlert: Create a dashboard alert
+// CreateDashboardAlert: Create a dashboard alert (number, chart or ad budget pacing tile)
 //
 // POST /clients/{client}/alerts
 //
@@ -3617,6 +3899,94 @@ func (c *AdminClient) AnswerReportApproval(ctx context.Context, params Params, o
 	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/reports/{report}/approval", PathParams: []string{"client", "report"}, Body: []string{"choice"}, ExtraBody: true, TakesKey: true}, params, opts...)
 }
 
+// ListReportComments: List a report's comments
+//
+// GET /clients/{client}/reports/{report}/comments
+//
+// Params: client, report, fields, limit, cursor.
+func (c *AdminClient) ListReportComments(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/reports/{report}/comments", PathParams: []string{"client", "report"}, Query: []string{"fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterReportComments walks every item of ListReportComments, fetching page after page.
+func (c *AdminClient) IterReportComments(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListReportComments(ctx, p, opts...)
+	}, "", params)
+}
+
+// AddReportComment: Comment on a report
+//
+// POST /clients/{client}/reports/{report}/comments
+//
+// Params: client, report, text, section, reply_to, extraBody.
+func (c *AdminClient) AddReportComment(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/reports/{report}/comments", PathParams: []string{"client", "report"}, Body: []string{"text", "section", "reply_to"}, ExtraBody: true, TakesKey: true}, params, opts...)
+}
+
+// ChangeReportComment: Edit or resolve a report comment
+//
+// PUT /clients/{client}/reports/{report}/comments/{comment}
+//
+// Params: client, report, comment, text, resolved, extraBody.
+func (c *AdminClient) ChangeReportComment(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/reports/{report}/comments/{comment}", PathParams: []string{"client", "report", "comment"}, Body: []string{"text", "resolved"}, ExtraBody: true}, params, opts...)
+}
+
+// DeleteReportComment: Delete a report comment
+//
+// DELETE /clients/{client}/reports/{report}/comments/{comment}
+//
+// Params: client, report, comment.
+func (c *AdminClient) DeleteReportComment(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/clients/{client}/reports/{report}/comments/{comment}", PathParams: []string{"client", "report", "comment"}}, params, opts...)
+}
+
+// GetReportSignoff: Get a report's sign-off request
+//
+// GET /clients/{client}/reports/{report}/signoff
+//
+// Params: client, report, fields.
+func (c *AdminClient) GetReportSignoff(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/reports/{report}/signoff", PathParams: []string{"client", "report"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// AskReportSignoff: Ask for sign-off on a report
+//
+// POST /clients/{client}/reports/{report}/signoff
+//
+// Params: client, report, reviewers, due, rule, message, extraBody.
+func (c *AdminClient) AskReportSignoff(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/reports/{report}/signoff", PathParams: []string{"client", "report"}, Body: []string{"reviewers", "due", "rule", "message"}, ExtraBody: true, TakesKey: true}, params, opts...)
+}
+
+// CancelReportSignoff: Cancel a report's sign-off request
+//
+// DELETE /clients/{client}/reports/{report}/signoff
+//
+// Params: client, report.
+func (c *AdminClient) CancelReportSignoff(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/clients/{client}/reports/{report}/signoff", PathParams: []string{"client", "report"}}, params, opts...)
+}
+
+// AnswerReportSignoff: Sign off a report or ask for changes
+//
+// POST /clients/{client}/reports/{report}/signoff/answer
+//
+// Params: client, report, id, choice, comment, extraBody.
+func (c *AdminClient) AnswerReportSignoff(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/reports/{report}/signoff/answer", PathParams: []string{"client", "report"}, Body: []string{"id", "choice", "comment"}, ExtraBody: true, TakesKey: true}, params, opts...)
+}
+
+// GetReportSignoffFile: Download the file waiting for sign-off
+//
+// POST /clients/{client}/reports/{report}/signoff/file
+//
+// Params: client, report.
+func (c *AdminClient) GetReportSignoffFile(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/reports/{report}/signoff/file", PathParams: []string{"client", "report"}}, params, opts...)
+}
+
 // DraftReportCommentary: Draft a report section's commentary with AI
 //
 // POST /clients/{client}/report-commentary
@@ -3727,9 +4097,9 @@ func (c *AdminClient) GetAnalyticsBreakdown(ctx context.Context, params Params, 
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/drill
 //
-// Params: client, website, dim, value, within, by, parts, model, window, raw, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+// Params: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
 func (c *AdminClient) GetAnalyticsDrill(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/drill", PathParams: []string{"client", "website"}, Query: []string{"dim", "value", "within", "by", "parts", "model", "window", "raw", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "data", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/drill", PathParams: []string{"client", "website"}, Query: []string{"dim", "value", "within", "by", "parts", "model", "window", "channel_windows", "lifetime", "raw", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "data", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsChangeDrivers: Explain why a number changed
@@ -3835,9 +4205,9 @@ func (c *AdminClient) GetAnalyticsPaths(ctx context.Context, params Params, opts
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/heatmap
 //
-// Params: client, website, range, start, end, page, kind, device, channel, experiment, variant, fields.
+// Params: client, website, range, start, end, page, kind, device, channel, experiment, variant, outcome, fields.
 func (c *AdminClient) GetAnalyticsHeatmap(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/heatmap", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "page", "kind", "device", "channel", "experiment", "variant", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/heatmap", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "page", "kind", "device", "channel", "experiment", "variant", "outcome", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsAttention: Get a page's attention map
@@ -3862,27 +4232,27 @@ func (c *AdminClient) GetAnalyticsConversionMap(ctx context.Context, params Para
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/scroll
 //
-// Params: client, website, range, start, end, page, device, channel, experiment, variant, fields.
+// Params: client, website, range, start, end, page, device, channel, experiment, variant, outcome, fields.
 func (c *AdminClient) GetAnalyticsScroll(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/scroll", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "page", "device", "channel", "experiment", "variant", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/scroll", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "page", "device", "channel", "experiment", "variant", "outcome", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsZones: See what clicking each element on a page is worth
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/zones
 //
-// Params: client, website, range, start, end, page, device, channel, experiment, variant, fields.
+// Params: client, website, range, start, end, page, device, channel, experiment, variant, outcome, fields.
 func (c *AdminClient) GetAnalyticsZones(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/zones", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "page", "device", "channel", "experiment", "variant", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/zones", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "page", "device", "channel", "experiment", "variant", "outcome", "fields"}}, params, opts...)
 }
 
 // CreateAnalyticsHeatmapLink: Make a link that shows a heatmap over the live page
 //
 // POST /clients/{client}/tracked-sites/{website}/analytics/heatmap-link
 //
-// Params: client, website, page, range, start, end, device, channel, experiment, variant, compare, extraBody.
+// Params: client, website, page, range, start, end, device, channel, experiment, variant, outcome, compare, extraBody.
 func (c *AdminClient) CreateAnalyticsHeatmapLink(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/analytics/heatmap-link", PathParams: []string{"client", "website"}, Body: []string{"page", "range", "start", "end", "device", "channel", "experiment", "variant", "compare"}, ExtraBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/analytics/heatmap-link", PathParams: []string{"client", "website"}, Body: []string{"page", "range", "start", "end", "device", "channel", "experiment", "variant", "outcome", "compare"}, ExtraBody: true, TakesKey: true}, params, opts...)
 }
 
 // QueryAnalyticsSegment: Ask about a segment of a website's visitors
@@ -4014,6 +4384,58 @@ func (c *AdminClient) SummarizeAnalyticsReplays(ctx context.Context, params Para
 	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/analytics/replays/summary", PathParams: []string{"client", "website"}, Body: []string{"recordings", "question", "refresh"}, TakesKey: true}, params, opts...)
 }
 
+// GetAnalyticsReplayFriction: List the problems session recordings show again and again
+//
+// GET /clients/{client}/tracked-sites/{website}/analytics/replays/friction
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetAnalyticsReplayFriction(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/replays/friction", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// ExplainAnalyticsReplayFriction: Explain one recording problem with AI
+//
+// POST /clients/{client}/tracked-sites/{website}/analytics/replays/friction/explain
+//
+// Params: client, website, cluster, refresh.
+func (c *AdminClient) ExplainAnalyticsReplayFriction(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/analytics/replays/friction/explain", PathParams: []string{"client", "website"}, Body: []string{"cluster", "refresh"}, TakesKey: true}, params, opts...)
+}
+
+// ListAnalyticsReplayPlaylists: List a website's replay playlists
+//
+// GET /clients/{client}/tracked-sites/{website}/analytics/replays/playlists
+//
+// Params: client, website, fields, limit, cursor.
+func (c *AdminClient) ListAnalyticsReplayPlaylists(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/replays/playlists", PathParams: []string{"client", "website"}, Query: []string{"fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterAnalyticsReplayPlaylists walks every item of ListAnalyticsReplayPlaylists, fetching page after page.
+func (c *AdminClient) IterAnalyticsReplayPlaylists(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListAnalyticsReplayPlaylists(ctx, p, opts...)
+	}, "", params)
+}
+
+// SaveAnalyticsReplayPlaylist: Save recording filters as a playlist
+//
+// POST /clients/{client}/tracked-sites/{website}/analytics/replays/playlists
+//
+// Params: client, website, name, filters.
+func (c *AdminClient) SaveAnalyticsReplayPlaylist(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/analytics/replays/playlists", PathParams: []string{"client", "website"}, Body: []string{"name", "filters"}, TakesKey: true}, params, opts...)
+}
+
+// ChangeAnalyticsReplayPlaylist: Rename or delete a replay playlist
+//
+// POST /clients/{client}/tracked-sites/{website}/analytics/replays/playlists/{playlist}
+//
+// Params: client, website, playlist, action, name.
+func (c *AdminClient) ChangeAnalyticsReplayPlaylist(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/analytics/replays/playlists/{playlist}", PathParams: []string{"client", "website", "playlist"}, Body: []string{"action", "name"}, TakesKey: true}, params, opts...)
+}
+
 // ListAnalyticsExperiments: List a website's A/B tests and feature flags
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/experiments
@@ -4118,6 +4540,15 @@ func (c *AdminClient) GetProductCostCoverage(ctx context.Context, params Params,
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/product-costs/coverage", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
 }
 
+// GetClickQualityStatus: Whether a website's paid click quality is being counted
+//
+// GET /clients/{client}/tracked-sites/{website}/click-quality
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetClickQualityStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/click-quality", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // SaveSmartEvent: Create or change a smart event (tracked at once)
 //
 // PUT /clients/{client}/tracked-sites/{website}/smart-events/{smart_event}
@@ -4161,6 +4592,58 @@ func (c *AdminClient) GetAnalyticsMediaMix(ctx context.Context, params Params, o
 // Params: client, website.
 func (c *AdminClient) RunAnalyticsMediaMix(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/analytics/media-mix/run", PathParams: []string{"client", "website"}, TakesKey: true}, params, opts...)
+}
+
+// ListAnalyticsLiftTests: List a website's lift tests
+//
+// GET /clients/{client}/tracked-sites/{website}/analytics/lift-tests
+//
+// Params: client, website, fields, limit, cursor.
+func (c *AdminClient) ListAnalyticsLiftTests(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/lift-tests", PathParams: []string{"client", "website"}, Query: []string{"fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterAnalyticsLiftTests walks every item of ListAnalyticsLiftTests, fetching page after page.
+func (c *AdminClient) IterAnalyticsLiftTests(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListAnalyticsLiftTests(ctx, p, opts...)
+	}, "", params)
+}
+
+// SaveAnalyticsLiftTest: Save a lift test from a design
+//
+// POST /clients/{client}/tracked-sites/{website}/analytics/lift-tests
+//
+// Params: client, website, design_id, index, name, start, days, carryover, network, spend_held, notes, use_in_media_mix, accept_low_confidence.
+func (c *AdminClient) SaveAnalyticsLiftTest(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/analytics/lift-tests", PathParams: []string{"client", "website"}, Body: []string{"design_id", "index", "name", "start", "days", "carryover", "network", "spend_held", "notes", "use_in_media_mix", "accept_low_confidence"}, TakesKey: true}, params, opts...)
+}
+
+// DesignAnalyticsLiftTest: Design a lift test
+//
+// POST /clients/{client}/tracked-sites/{website}/analytics/lift-tests/design
+//
+// Params: client, website, channel, expected_lift, pins, excluded.
+func (c *AdminClient) DesignAnalyticsLiftTest(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/analytics/lift-tests/design", PathParams: []string{"client", "website"}, Body: []string{"channel", "expected_lift", "pins", "excluded"}, TakesKey: true}, params, opts...)
+}
+
+// UpdateAnalyticsLiftTest: Change a lift test
+//
+// PUT /clients/{client}/tracked-sites/{website}/analytics/lift-tests/{test}
+//
+// Params: client, website, test, name, start, days, carryover, network, spend_held, notes, use_in_media_mix, accept_low_confidence.
+func (c *AdminClient) UpdateAnalyticsLiftTest(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/tracked-sites/{website}/analytics/lift-tests/{test}", PathParams: []string{"client", "website", "test"}, Body: []string{"name", "start", "days", "carryover", "network", "spend_held", "notes", "use_in_media_mix", "accept_low_confidence"}}, params, opts...)
+}
+
+// DeleteAnalyticsLiftTest: Delete a lift test
+//
+// DELETE /clients/{client}/tracked-sites/{website}/analytics/lift-tests/{test}
+//
+// Params: client, website, test.
+func (c *AdminClient) DeleteAnalyticsLiftTest(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/clients/{client}/tracked-sites/{website}/analytics/lift-tests/{test}", PathParams: []string{"client", "website", "test"}}, params, opts...)
 }
 
 // ListAnalyticsSmartEvents: List a website's smart events and suggestions
@@ -4422,9 +4905,9 @@ func (c *AdminClient) GetAnalyticsSourcePanel(ctx context.Context, params Params
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}
 //
-// Params: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, data, by, device, test, platform, sort, raw, limit, q, event, model, window, accounting, conversion, models, fields.
+// Params: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
 func (c *AdminClient) GetAnalyticsReport(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", PathParams: []string{"client", "website", "report_name"}, Query: []string{"filter", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "data", "by", "device", "test", "platform", "sort", "raw", "limit", "q", "event", "model", "window", "accounting", "conversion", "models", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", PathParams: []string{"client", "website", "report_name"}, Query: []string{"filter", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "data", "by", "device", "test", "platform", "sort", "raw", "limit", "q", "event", "model", "window", "channel_windows", "lifetime", "accounting", "conversion", "models", "network", "export", "calibrate", "claimed", "fields"}}, params, opts...)
 }
 
 // GetAgencyOptimizerSummary: Get Website Optimizer's totals across an agency's clients
@@ -4486,6 +4969,119 @@ func (c *AdminClient) SetAgencyDashboardsAllClientsPreset(ctx context.Context, p
 // Params: agency, client.
 func (c *AdminClient) RefreshAgencyDashboardsAllClientsRow(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "POST", Path: "/agencies/{agency}/dashboards/all-clients/{client}/refresh", PathParams: []string{"agency", "client"}, TakesKey: true}, params, opts...)
+}
+
+// ListAgencyTasks: List an agency's tasks
+//
+// GET /agencies/{agency}/dashboards/tasks
+//
+// Params: agency, status, assignee, fields, limit, cursor.
+func (c *AdminClient) ListAgencyTasks(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/agencies/{agency}/dashboards/tasks", PathParams: []string{"agency"}, Query: []string{"status", "assignee", "fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterAgencyTasks walks every item of ListAgencyTasks, fetching page after page.
+func (c *AdminClient) IterAgencyTasks(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListAgencyTasks(ctx, p, opts...)
+	}, "", params)
+}
+
+// CreateAgencyTask: Add an agency task with no client
+//
+// POST /agencies/{agency}/dashboards/tasks
+//
+// Params: agency, title, notes, assignee, due, status, repeat, link, version.
+func (c *AdminClient) CreateAgencyTask(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/agencies/{agency}/dashboards/tasks", PathParams: []string{"agency"}, Body: []string{"title", "notes", "assignee", "due", "status", "repeat", "link", "version"}, TakesKey: true}, params, opts...)
+}
+
+// GetAgencyTask: Get one agency task
+//
+// GET /agencies/{agency}/dashboards/tasks/{task}
+//
+// Params: agency, task, fields.
+func (c *AdminClient) GetAgencyTask(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/agencies/{agency}/dashboards/tasks/{task}", PathParams: []string{"agency", "task"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// UpdateAgencyTask: Change an agency task
+//
+// PUT /agencies/{agency}/dashboards/tasks/{task}
+//
+// Params: agency, task, title, notes, assignee, due, status, repeat, link, no_client, version.
+func (c *AdminClient) UpdateAgencyTask(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/agencies/{agency}/dashboards/tasks/{task}", PathParams: []string{"agency", "task"}, Body: []string{"title", "notes", "assignee", "due", "status", "repeat", "link", "no_client", "version"}}, params, opts...)
+}
+
+// DeleteAgencyTask: Delete an agency task
+//
+// DELETE /agencies/{agency}/dashboards/tasks/{task}
+//
+// Params: agency, task.
+func (c *AdminClient) DeleteAgencyTask(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/agencies/{agency}/dashboards/tasks/{task}", PathParams: []string{"agency", "task"}}, params, opts...)
+}
+
+// ListAgencyClientTasks: List one client's agency tasks
+//
+// GET /agencies/{agency}/dashboards/clients/{client}/tasks
+//
+// Params: agency, client, status, assignee, fields, limit, cursor.
+func (c *AdminClient) ListAgencyClientTasks(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/agencies/{agency}/dashboards/clients/{client}/tasks", PathParams: []string{"agency", "client"}, Query: []string{"status", "assignee", "fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterAgencyClientTasks walks every item of ListAgencyClientTasks, fetching page after page.
+func (c *AdminClient) IterAgencyClientTasks(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListAgencyClientTasks(ctx, p, opts...)
+	}, "", params)
+}
+
+// CreateAgencyClientTask: Add an agency task about one client
+//
+// POST /agencies/{agency}/dashboards/clients/{client}/tasks
+//
+// Params: agency, client, title, notes, assignee, due, status, repeat, link, version.
+func (c *AdminClient) CreateAgencyClientTask(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/agencies/{agency}/dashboards/clients/{client}/tasks", PathParams: []string{"agency", "client"}, Body: []string{"title", "notes", "assignee", "due", "status", "repeat", "link", "version"}, TakesKey: true}, params, opts...)
+}
+
+// MoveAgencyTaskToClient: Change an agency task and move it to this client
+//
+// PUT /agencies/{agency}/dashboards/clients/{client}/tasks/{task}
+//
+// Params: agency, client, task, title, notes, assignee, due, status, repeat, link, version.
+func (c *AdminClient) MoveAgencyTaskToClient(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/agencies/{agency}/dashboards/clients/{client}/tasks/{task}", PathParams: []string{"agency", "client", "task"}, Body: []string{"title", "notes", "assignee", "due", "status", "repeat", "link", "version"}}, params, opts...)
+}
+
+// GetAgencyClientPortal: See the agency's client portal address and email sender
+//
+// GET /agencies/{agency}/client-portal
+//
+// Params: agency, fields.
+func (c *AdminClient) GetAgencyClientPortal(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/agencies/{agency}/client-portal", PathParams: []string{"agency"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// SetAgencyClientPortal: Set the agency's client portal address or email sender
+//
+// PUT /agencies/{agency}/client-portal
+//
+// Params: agency, host, sender.
+func (c *AdminClient) SetAgencyClientPortal(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/agencies/{agency}/client-portal", PathParams: []string{"agency"}, Body: []string{"host", "sender"}}, params, opts...)
+}
+
+// RemoveAgencyClientPortal: Stop using the agency's own address and email sender
+//
+// DELETE /agencies/{agency}/client-portal
+//
+// Params: agency.
+func (c *AdminClient) RemoveAgencyClientPortal(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/agencies/{agency}/client-portal", PathParams: []string{"agency"}}, params, opts...)
 }
 
 // GetOptimizerAccess: See what you may do in a client's Website Optimizer
@@ -5032,9 +5628,9 @@ func (c *AdminClient) IterBusinessOverviews(ctx context.Context, params Params, 
 //
 // POST /clients/{client}/overviews
 //
-// Params: client, name, goal, schedule, kind, prompt, run_now, extraBody.
+// Params: client, name, goal, schedule, kind, prompt, preset, only_findings, budget, run_now, extraBody.
 func (c *AdminClient) CreateBusinessOverview(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/overviews", PathParams: []string{"client"}, Body: []string{"name", "goal", "schedule", "kind", "prompt", "run_now"}, ExtraBody: true, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/overviews", PathParams: []string{"client"}, Body: []string{"name", "goal", "schedule", "kind", "prompt", "preset", "only_findings", "budget", "run_now"}, ExtraBody: true, TakesKey: true}, params, opts...)
 }
 
 // GetBusinessOverviewSetup: Get the choices for a new Business overview
@@ -5059,9 +5655,9 @@ func (c *AdminClient) GetBusinessOverview(ctx context.Context, params Params, op
 //
 // PATCH /clients/{client}/overviews/{overview}
 //
-// Params: client, overview, name, goal, schedule, prompt, version, extraBody.
+// Params: client, overview, name, goal, schedule, prompt, preset, only_findings, budget, version, extraBody.
 func (c *AdminClient) UpdateBusinessOverview(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/overviews/{overview}", PathParams: []string{"client", "overview"}, Body: []string{"name", "goal", "schedule", "prompt", "version"}, ExtraBody: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/overviews/{overview}", PathParams: []string{"client", "overview"}, Body: []string{"name", "goal", "schedule", "prompt", "preset", "only_findings", "budget", "version"}, ExtraBody: true}, params, opts...)
 }
 
 // DeleteBusinessOverview: Delete a Business overview
@@ -5152,6 +5748,15 @@ func (c *AdminClient) SendBusinessOverview(ctx context.Context, params Params, o
 // Params: client, overview.
 func (c *AdminClient) TakeOverBusinessOverview(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/overviews/{overview}/take-over", PathParams: []string{"client", "overview"}, TakesKey: true}, params, opts...)
+}
+
+// MarkBusinessOverviewFinding: Mark a scheduled AI audit's finding as done or ignored
+//
+// POST /clients/{client}/overviews/{overview}/findings
+//
+// Params: client, overview, key, action, report_id, extraBody.
+func (c *AdminClient) MarkBusinessOverviewFinding(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/overviews/{overview}/findings", PathParams: []string{"client", "overview"}, Body: []string{"key", "action", "report_id"}, ExtraBody: true, TakesKey: true}, params, opts...)
 }
 
 // GetAiOverview: Get the AI Services overview
@@ -6273,6 +6878,15 @@ func (c *AdminClient) GetConversionsCatalog(ctx context.Context, params Params, 
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/conversions/catalog", PathParams: []string{"client"}, Query: []string{"fields"}}, params, opts...)
 }
 
+// GetConversionsProfit: Get a client's profit sending status
+//
+// GET /clients/{client}/conversions/profit
+//
+// Params: client, fields.
+func (c *AdminClient) GetConversionsProfit(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/conversions/profit", PathParams: []string{"client"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // ListConversionRules: List a client's conversion rules
 //
 // GET /clients/{client}/conversions/rules
@@ -6451,9 +7065,9 @@ func (c *AdminClient) GetConversionsSettings(ctx context.Context, params Params,
 //
 // PATCH /clients/{client}/conversions/settings
 //
-// Params: client, paused, require_consent, test_event_code, lead_notices, extraBody.
+// Params: client, paused, require_consent, test_event_code, share_margins, lead_notices, extraBody.
 func (c *AdminClient) UpdateConversionsSettings(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/conversions/settings", PathParams: []string{"client"}, Body: []string{"paused", "require_consent", "test_event_code", "lead_notices"}, ExtraBody: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/conversions/settings", PathParams: []string{"client"}, Body: []string{"paused", "require_consent", "test_event_code", "share_margins", "lead_notices"}, ExtraBody: true}, params, opts...)
 }
 
 // GetConversionsDestinationSecrets: Get which GA4 streams have an API secret
@@ -6671,6 +7285,94 @@ func (c *AdminClient) GetLeadProgressionReport(ctx context.Context, params Param
 // Params: client, limit, fields.
 func (c *AdminClient) ReadLeadProgressionEvents(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/conversions/progression/events", PathParams: []string{"client"}, Query: []string{"limit", "fields"}}, params, opts...)
+}
+
+// ListConversionAudiences: List a client's audiences
+//
+// GET /clients/{client}/conversions/audiences
+//
+// Params: client, fields, limit, cursor.
+func (c *AdminClient) ListConversionAudiences(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/conversions/audiences", PathParams: []string{"client"}, Query: []string{"fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterConversionAudiences walks every item of ListConversionAudiences, fetching page after page.
+func (c *AdminClient) IterConversionAudiences(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListConversionAudiences(ctx, p, opts...)
+	}, "", params)
+}
+
+// CreateConversionAudience: Create an audience (a draft)
+//
+// POST /clients/{client}/conversions/audiences
+//
+// Params: client, audience, extraBody.
+func (c *AdminClient) CreateConversionAudience(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/conversions/audiences", PathParams: []string{"client"}, Body: []string{"audience"}, ExtraBody: true, TakesKey: true}, params, opts...)
+}
+
+// GetConversionAudience: Get an audience
+//
+// GET /clients/{client}/conversions/audiences/{conversion_audience}
+//
+// Params: client, conversion_audience, fields.
+func (c *AdminClient) GetConversionAudience(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/conversions/audiences/{conversion_audience}", PathParams: []string{"client", "conversion_audience"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// UpdateConversionAudience: Change an audience
+//
+// PUT /clients/{client}/conversions/audiences/{conversion_audience}
+//
+// Params: client, conversion_audience, audience, version, extraBody.
+func (c *AdminClient) UpdateConversionAudience(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/conversions/audiences/{conversion_audience}", PathParams: []string{"client", "conversion_audience"}, Body: []string{"audience", "version"}, ExtraBody: true}, params, opts...)
+}
+
+// DeleteConversionAudience: Delete an audience
+//
+// DELETE /clients/{client}/conversions/audiences/{conversion_audience}
+//
+// Params: client, conversion_audience.
+func (c *AdminClient) DeleteConversionAudience(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/clients/{client}/conversions/audiences/{conversion_audience}", PathParams: []string{"client", "conversion_audience"}}, params, opts...)
+}
+
+// PreviewConversionAudience: Preview an audience
+//
+// POST /clients/{client}/conversions/audiences/{conversion_audience}/preview
+//
+// Params: client, conversion_audience.
+func (c *AdminClient) PreviewConversionAudience(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/conversions/audiences/{conversion_audience}/preview", PathParams: []string{"client", "conversion_audience"}, TakesKey: true}, params, opts...)
+}
+
+// SetConversionAudienceStatus: Turn an audience on or pause it
+//
+// POST /clients/{client}/conversions/audiences/{conversion_audience}/status
+//
+// Params: client, conversion_audience, status, version, confirm, list_use, microsoft_terms, platform_terms, extraBody.
+func (c *AdminClient) SetConversionAudienceStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/conversions/audiences/{conversion_audience}/status", PathParams: []string{"client", "conversion_audience"}, Body: []string{"status", "version", "confirm", "list_use", "microsoft_terms", "platform_terms"}, ExtraBody: true, TakesKey: true}, params, opts...)
+}
+
+// SyncConversionAudience: Sync an audience now
+//
+// POST /clients/{client}/conversions/audiences/{conversion_audience}/sync
+//
+// Params: client, conversion_audience.
+func (c *AdminClient) SyncConversionAudience(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/conversions/audiences/{conversion_audience}/sync", PathParams: []string{"client", "conversion_audience"}, TakesKey: true}, params, opts...)
+}
+
+// ConfirmConversionAudienceRemovals: Confirm a large removal
+//
+// POST /clients/{client}/conversions/audiences/{conversion_audience}/confirm-removals
+//
+// Params: client, conversion_audience.
+func (c *AdminClient) ConfirmConversionAudienceRemovals(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/conversions/audiences/{conversion_audience}/confirm-removals", PathParams: []string{"client", "conversion_audience"}, TakesKey: true}, params, opts...)
 }
 
 // GetAgencyBranding: Get an agency's branding
@@ -9971,6 +10673,33 @@ func (c *AdminClient) NmsExtscanWatch(ctx context.Context, params Params, opts .
 // Params: client, args, fields.
 func (c *AdminClient) NmsExtscanWatchSettings(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/nms/extscan-watch-settings", PathParams: []string{"client"}, Query: []string{"args", "fields"}}, params, opts...)
+}
+
+// NmsExtscanRuleList: Network Monitoring: extscan rule list
+//
+// GET /clients/{client}/nms/extscan-rule-list
+//
+// Params: client, args, fields.
+func (c *AdminClient) NmsExtscanRuleList(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/nms/extscan-rule-list", PathParams: []string{"client"}, Query: []string{"args", "fields"}}, params, opts...)
+}
+
+// NmsExtscanRuleSave: Network Monitoring: extscan rule save
+//
+// POST /clients/{client}/nms/extscan-rule-save
+//
+// Params: client, body.
+func (c *AdminClient) NmsExtscanRuleSave(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/extscan-rule-save", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
+}
+
+// NmsExtscanRuleDelete: Network Monitoring: extscan rule delete
+//
+// POST /clients/{client}/nms/extscan-rule-delete
+//
+// Params: client, body.
+func (c *AdminClient) NmsExtscanRuleDelete(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/extscan-rule-delete", PathParams: []string{"client"}, WholeBody: true, TakesKey: true}, params, opts...)
 }
 
 // NmsSaveStatusPage: Network Monitoring: save status page

@@ -862,6 +862,15 @@ func (c *AdminClient) GetShopifyCustomPixel(ctx context.Context, params Params, 
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel", PathParams: []string{"client", "data_source"}, Query: []string{"fields"}}, params, opts...)
 }
 
+// GetShopifyProxyStatus: Whether a Shopify store sends its tracking through the store's own address
+//
+// GET /clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status
+//
+// Params: client, data_source, fields.
+func (c *AdminClient) GetShopifyProxyStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status", PathParams: []string{"client", "data_source"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // GetBlazeoWebhook: Whether Blazeo is sending leads to a Blazeo data source
 //
 // GET /clients/{client}/data-sources/{data_source}/blazeo
@@ -2673,6 +2682,15 @@ func (c *AdminClient) GetCrossDeviceStatus(ctx context.Context, params Params, o
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/cross-device", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
 }
 
+// GetLifetimeTouchStatus: Whether the website's purchases get their lifetime first marketing touch, and how far back it reaches
+//
+// GET /clients/{client}/tracked-sites/{website}/lifetime-touch
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetLifetimeTouchStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/lifetime-touch", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // ListCrossDeviceStatus: Every website of the client with its cross-device paths setting and status
 //
 // GET /clients/{client}/cross-device
@@ -3171,9 +3189,18 @@ func (c *AdminClient) GetSiteProxy(ctx context.Context, params Params, opts ...R
 //
 // PUT /clients/{client}/tracked-sites/{website}/proxy
 //
-// Params: client, website, path, relay.
+// Params: client, website, path, relay, tag_file, loader.
 func (c *AdminClient) EnableSiteProxy(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/tracked-sites/{website}/proxy", PathParams: []string{"client", "website"}, Body: []string{"path", "relay"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/tracked-sites/{website}/proxy", PathParams: []string{"client", "website"}, Body: []string{"path", "relay", "tag_file", "loader"}}, params, opts...)
+}
+
+// SetSiteProxyLoader: Choose how the page loads the tag from the website's own domain
+//
+// PATCH /clients/{client}/tracked-sites/{website}/proxy
+//
+// Params: client, website, loader.
+func (c *AdminClient) SetSiteProxyLoader(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/tracked-sites/{website}/proxy", PathParams: []string{"client", "website"}, Body: []string{"loader"}}, params, opts...)
 }
 
 // DisableSiteProxy: Turn off first-party mode
@@ -3334,6 +3361,24 @@ func (c *AdminClient) SuggestDashboards(ctx context.Context, params Params, opts
 // Params: client, tile, date_range, refresh.
 func (c *AdminClient) FixDashboardTile(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/dashboards/ai/fix-tile", PathParams: []string{"client"}, Body: []string{"tile", "date_range", "refresh"}, TakesKey: true}, params, opts...)
+}
+
+// RefineDashboard: Change a dashboard with AI
+//
+// POST /clients/{client}/dashboards/ai/refine
+//
+// Params: client, spec, request, history.
+func (c *AdminClient) RefineDashboard(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/dashboards/ai/refine", PathParams: []string{"client"}, Body: []string{"spec", "request", "history"}, TakesKey: true}, params, opts...)
+}
+
+// GetDashboardChange: Get a dashboard change from AI
+//
+// GET /clients/{client}/dashboard-changes/{refine}
+//
+// Params: client, refine, fields.
+func (c *AdminClient) GetDashboardChange(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/dashboard-changes/{refine}", PathParams: []string{"client", "refine"}, Query: []string{"fields"}}, params, opts...)
 }
 
 // ExportDashboard: Export a dashboard
@@ -4547,6 +4592,15 @@ func (c *AdminClient) GetProductCostCoverage(ctx context.Context, params Params,
 // Params: client, website, fields.
 func (c *AdminClient) GetClickQualityStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/click-quality", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// GetTagWidgets: Which embedded forms and booking widgets the tracking tag counted on a website
+//
+// GET /clients/{client}/tracked-sites/{website}/widgets
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetTagWidgets(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/widgets", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
 }
 
 // SaveSmartEvent: Create or change a smart event (tracked at once)
@@ -6885,6 +6939,15 @@ func (c *AdminClient) GetConversionsCatalog(ctx context.Context, params Params, 
 // Params: client, fields.
 func (c *AdminClient) GetConversionsProfit(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/conversions/profit", PathParams: []string{"client"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// RebuildConversionsCostBook: Rebuild a store's cost book
+//
+// POST /clients/{client}/conversions/profit/rebuild
+//
+// Params: client, store.
+func (c *AdminClient) RebuildConversionsCostBook(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/conversions/profit/rebuild", PathParams: []string{"client"}, Body: []string{"store"}, TakesKey: true}, params, opts...)
 }
 
 // ListConversionRules: List a client's conversion rules

@@ -1,6 +1,6 @@
 # Publishes this package to the Go module proxy when a tag v<version> is pushed.
 # ms-core's scripts/publish-packages.py pushes that tag after a prod release changed the package (it regenerates
-# all six SDKs from the public API contracts and runs their tests first). Every Metric Sensei SDK has this same workflow: test.yml first, then one publish job.
+# all six SDKs from the public API contracts and waits for their test.yml to pass on the new commit first). Every Metric Sensei SDK has this same workflow: test.yml first, then one publish job.
 # Generated from ms-api scripts/sdkgen/templates/go/github/: change it there, never in the SDK repository.
 #
 # Go has no upload: a module version is its tag. This job checks the tag against the package's SDKVersion (the

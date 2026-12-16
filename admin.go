@@ -871,6 +871,15 @@ func (c *AdminClient) GetShopifyProxyStatus(ctx context.Context, params Params, 
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status", PathParams: []string{"client", "data_source"}, Query: []string{"fields"}}, params, opts...)
 }
 
+// GetShopifyCheckoutStatus: Whether a Shopify store's checkout is recorded for session replay and heatmaps
+//
+// GET /clients/{client}/data-sources/{data_source}/shopify-tracking/checkout-status
+//
+// Params: client, data_source, fields.
+func (c *AdminClient) GetShopifyCheckoutStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/data-sources/{data_source}/shopify-tracking/checkout-status", PathParams: []string{"client", "data_source"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // GetBlazeoWebhook: Whether Blazeo is sending leads to a Blazeo data source
 //
 // GET /clients/{client}/data-sources/{data_source}/blazeo
@@ -4347,9 +4356,9 @@ func (c *AdminClient) IterAnalyticsAlerts(ctx context.Context, params Params, op
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/replays
 //
-// Params: client, website, range, start, end, page, signal, error, element, device, browser, country, channel, entry_page, goal, new_visitor, min_seconds, max_seconds, sort, fields, limit, cursor.
+// Params: client, website, range, start, end, page, signal, error, element, device, browser, country, channel, entry_page, goal, new_visitor, source, min_seconds, max_seconds, sort, fields, limit, cursor.
 func (c *AdminClient) ListAnalyticsReplays(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/replays", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "page", "signal", "error", "element", "device", "browser", "country", "channel", "entry_page", "goal", "new_visitor", "min_seconds", "max_seconds", "sort", "fields", "limit", "cursor"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/replays", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "page", "signal", "error", "element", "device", "browser", "country", "channel", "entry_page", "goal", "new_visitor", "source", "min_seconds", "max_seconds", "sort", "fields", "limit", "cursor"}}, params, opts...)
 }
 
 // IterAnalyticsReplays walks every item of ListAnalyticsReplays, fetching page after page.
@@ -4601,6 +4610,33 @@ func (c *AdminClient) GetClickQualityStatus(ctx context.Context, params Params, 
 // Params: client, website, fields.
 func (c *AdminClient) GetTagWidgets(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/widgets", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// GetTagSignals: Which tag data a website stopped sending
+//
+// GET /clients/{client}/tracked-sites/{website}/tag-signals
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetTagSignals(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/tag-signals", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// RecheckTagSignals: Check a website's tag data now
+//
+// POST /clients/{client}/tracked-sites/{website}/tag-signals/recheck
+//
+// Params: client, website.
+func (c *AdminClient) RecheckTagSignals(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/tag-signals/recheck", PathParams: []string{"client", "website"}, TakesKey: true}, params, opts...)
+}
+
+// MuteTagWarning: Mute or unmute a tag data warning
+//
+// POST /clients/{client}/tracked-sites/{website}/tag-signals/mute
+//
+// Params: client, website, signal, days, clear.
+func (c *AdminClient) MuteTagWarning(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites/{website}/tag-signals/mute", PathParams: []string{"client", "website"}, Body: []string{"signal", "days", "clear"}, TakesKey: true}, params, opts...)
 }
 
 // SaveSmartEvent: Create or change a smart event (tracked at once)

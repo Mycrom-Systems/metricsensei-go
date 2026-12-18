@@ -128,9 +128,9 @@ func (c *AdminClient) GetMyNotifications(ctx context.Context, params Params, opt
 //
 // PUT /me/notifications
 //
-// Params: setup_digest, maintenance, change_notices, task_emails.
+// Params: setup_digest, maintenance, change_notices, task_emails, seo_digest.
 func (c *AdminClient) SetMyNotifications(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/me/notifications", Body: []string{"setup_digest", "maintenance", "change_notices", "task_emails"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/me/notifications", Body: []string{"setup_digest", "maintenance", "change_notices", "task_emails", "seo_digest"}}, params, opts...)
 }
 
 // GetSetupChecksOverview: Setup problems per client

@@ -4612,6 +4612,15 @@ func (c *AdminClient) GetTagWidgets(ctx context.Context, params Params, opts ...
 	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/widgets", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
 }
 
+// GetFillStatus: Which kinds of extra form fill the tracking tag did on a website
+//
+// GET /clients/{client}/tracked-sites/{website}/fill
+//
+// Params: client, website, fields.
+func (c *AdminClient) GetFillStatus(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/fill", PathParams: []string{"client", "website"}, Query: []string{"fields"}}, params, opts...)
+}
+
 // GetTagSignals: Which tag data a website stopped sending
 //
 // GET /clients/{client}/tracked-sites/{website}/tag-signals

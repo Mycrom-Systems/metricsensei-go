@@ -2562,9 +2562,9 @@ func (c *AdminClient) IterTrackedSites(ctx context.Context, params Params, opts 
 //
 // POST /clients/{client}/tracked-sites
 //
-// Params: client, name, status, domain, subdomains, separate_www, app_id, services, settings, links, kind.
+// Params: client, name, status, domain, subdomains, separate_www, app_id, services, settings, send_again, links, kind.
 func (c *AdminClient) CreateTrackedSite(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites", PathParams: []string{"client"}, Body: []string{"name", "status", "domain", "subdomains", "separate_www", "app_id", "services", "settings", "links", "kind"}, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/tracked-sites", PathParams: []string{"client"}, Body: []string{"name", "status", "domain", "subdomains", "separate_www", "app_id", "services", "settings", "send_again", "links", "kind"}, TakesKey: true}, params, opts...)
 }
 
 // GetWebsitesOverview: Websites & Apps at a glance
@@ -2589,9 +2589,9 @@ func (c *AdminClient) GetTrackedSite(ctx context.Context, params Params, opts ..
 //
 // PATCH /clients/{client}/tracked-sites/{website}
 //
-// Params: client, website, name, status, domain, subdomains, separate_www, app_id, services, settings, links.
+// Params: client, website, name, status, domain, subdomains, separate_www, app_id, services, settings, send_again, links.
 func (c *AdminClient) UpdateTrackedSite(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/tracked-sites/{website}", PathParams: []string{"client", "website"}, Body: []string{"name", "status", "domain", "subdomains", "separate_www", "app_id", "services", "settings", "links"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/tracked-sites/{website}", PathParams: []string{"client", "website"}, Body: []string{"name", "status", "domain", "subdomains", "separate_www", "app_id", "services", "settings", "send_again", "links"}}, params, opts...)
 }
 
 // DeleteTrackedSite: Stop tracking a website or app (held 7 days, restorable)
@@ -3340,9 +3340,9 @@ func (c *AdminClient) SetDashboardPublicLinkAi(ctx context.Context, params Param
 //
 // PUT /clients/{client}/dashboards/{dashboard}/email
 //
-// Params: client, dashboard, enabled, people, hour, extraBody.
+// Params: client, dashboard, enabled, people, hour, send_again, extraBody.
 func (c *AdminClient) SetDashboardEmail(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/dashboards/{dashboard}/email", PathParams: []string{"client", "dashboard"}, Body: []string{"enabled", "people", "hour"}, ExtraBody: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/dashboards/{dashboard}/email", PathParams: []string{"client", "dashboard"}, Body: []string{"enabled", "people", "hour", "send_again"}, ExtraBody: true}, params, opts...)
 }
 
 // SendDashboardEmailTest: Send a dashboard's email to yourself now
@@ -3550,9 +3550,9 @@ func (c *AdminClient) SetReportSchedule(ctx context.Context, params Params, opts
 //
 // PUT /clients/{client}/reports/{report}/destinations
 //
-// Params: client, report, destinations, extraBody.
+// Params: client, report, destinations, send_again, extraBody.
 func (c *AdminClient) SetReportDestinations(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/reports/{report}/destinations", PathParams: []string{"client", "report"}, Body: []string{"destinations"}, ExtraBody: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/reports/{report}/destinations", PathParams: []string{"client", "report"}, Body: []string{"destinations", "send_again"}, ExtraBody: true}, params, opts...)
 }
 
 // RunReport: Run a report now
@@ -4133,27 +4133,27 @@ func (c *AdminClient) IterAnalyticsSites(ctx context.Context, params Params, opt
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/overview
 //
-// Params: client, website, range, start, end, data, interval, compare, compare_start, compare_end, match_weekday, fields.
+// Params: client, website, range, start, end, data, interval, compare, compare_start, compare_end, match_weekday, bots, fields.
 func (c *AdminClient) GetAnalyticsOverview(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/overview", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "data", "interval", "compare", "compare_start", "compare_end", "match_weekday", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/overview", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "data", "interval", "compare", "compare_start", "compare_end", "match_weekday", "bots", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsBreakdown: Break a website's traffic down by one dimension
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}
 //
-// Params: client, website, dimension, range, start, end, compare, compare_start, compare_end, match_weekday, data, raw, limit, q, filter, fields.
+// Params: client, website, dimension, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, raw, limit, q, filter, fields.
 func (c *AdminClient) GetAnalyticsBreakdown(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}", PathParams: []string{"client", "website", "dimension"}, Query: []string{"range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "data", "raw", "limit", "q", "filter", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}", PathParams: []string{"client", "website", "dimension"}, Query: []string{"range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "bots", "data", "raw", "limit", "q", "filter", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsDrill: Drill into one report value
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/drill
 //
-// Params: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+// Params: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, fields.
 func (c *AdminClient) GetAnalyticsDrill(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/drill", PathParams: []string{"client", "website"}, Query: []string{"dim", "value", "within", "by", "parts", "model", "window", "channel_windows", "lifetime", "raw", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "data", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/drill", PathParams: []string{"client", "website"}, Query: []string{"dim", "value", "within", "by", "parts", "model", "window", "channel_windows", "lifetime", "raw", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "bots", "data", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsChangeDrivers: Explain why a number changed
@@ -4178,18 +4178,18 @@ func (c *AdminClient) GetAnalyticsJsErrors(ctx context.Context, params Params, o
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/events
 //
-// Params: client, website, hidden, range, start, end, compare, compare_start, compare_end, match_weekday, fields.
+// Params: client, website, hidden, range, start, end, compare, compare_start, compare_end, match_weekday, bots, fields.
 func (c *AdminClient) GetAnalyticsEvents(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/events", PathParams: []string{"client", "website"}, Query: []string{"hidden", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/events", PathParams: []string{"client", "website"}, Query: []string{"hidden", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "bots", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsGoals: Get a website's goal conversions
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/goals
 //
-// Params: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+// Params: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, fields.
 func (c *AdminClient) GetAnalyticsGoals(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/goals", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "data", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/goals", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "bots", "data", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsLive: See a website's visitors right now
@@ -4205,9 +4205,9 @@ func (c *AdminClient) GetAnalyticsLive(ctx context.Context, params Params, opts 
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/revenue
 //
-// Params: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, by, fields.
+// Params: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, by, fields.
 func (c *AdminClient) GetAnalyticsRevenue(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/revenue", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "by", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/revenue", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "bots", "by", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsVitals: Get a website's Core Web Vitals
@@ -4968,9 +4968,9 @@ func (c *AdminClient) DeleteAnalyticsExploration(ctx context.Context, params Par
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/ga4
 //
-// Params: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, fields.
+// Params: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, fields.
 func (c *AdminClient) GetAnalyticsGa4(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/ga4", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/ga4", PathParams: []string{"client", "website"}, Query: []string{"range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "bots", "fields"}}, params, opts...)
 }
 
 // GetAnalyticsAudience: Get GA4's audience breakdowns for a website
@@ -5004,9 +5004,9 @@ func (c *AdminClient) GetAnalyticsSourcePanel(ctx context.Context, params Params
 //
 // GET /clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}
 //
-// Params: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
+// Params: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
 func (c *AdminClient) GetAnalyticsReport(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", PathParams: []string{"client", "website", "report_name"}, Query: []string{"filter", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "data", "by", "device", "test", "platform", "sort", "raw", "limit", "q", "event", "model", "window", "channel_windows", "lifetime", "accounting", "conversion", "models", "network", "export", "calibrate", "claimed", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", PathParams: []string{"client", "website", "report_name"}, Query: []string{"filter", "range", "start", "end", "compare", "compare_start", "compare_end", "match_weekday", "bots", "data", "by", "device", "test", "platform", "sort", "raw", "limit", "q", "event", "model", "window", "channel_windows", "lifetime", "accounting", "conversion", "models", "network", "export", "calibrate", "claimed", "fields"}}, params, opts...)
 }
 
 // GetAgencyOptimizerSummary: Get Website Optimizer's totals across an agency's clients
@@ -5817,9 +5817,9 @@ func (c *AdminClient) StopBusinessOverviewPublicLink(ctx context.Context, params
 //
 // PUT /clients/{client}/overviews/{overview}/email
 //
-// Params: client, overview, on, recipients, extraBody.
+// Params: client, overview, on, recipients, send_again, extraBody.
 func (c *AdminClient) SetBusinessOverviewEmail(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/overviews/{overview}/email", PathParams: []string{"client", "overview"}, Body: []string{"on", "recipients"}, ExtraBody: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/overviews/{overview}/email", PathParams: []string{"client", "overview"}, Body: []string{"on", "recipients", "send_again"}, ExtraBody: true}, params, opts...)
 }
 
 // SetBusinessOverviewChat: Post a Business overview to Slack or Teams
@@ -5966,9 +5966,9 @@ func (c *AdminClient) GetTrackingNumber(ctx context.Context, params Params, opts
 //
 // PATCH /clients/{client}/calls/numbers/{tracking_number}
 //
-// Params: client, tracking_number, label, source, medium, campaign, forward_to, ring_seconds, whisper, spam_challenge, website, show_when, record, text_forward, text_sms, text_emails, call_value, extraBody.
+// Params: client, tracking_number, label, source, medium, campaign, forward_to, ring_seconds, whisper, spam_challenge, website, show_when, record, text_forward, text_sms, text_emails, send_again, call_value, extraBody.
 func (c *AdminClient) UpdateTrackingNumber(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/calls/numbers/{tracking_number}", PathParams: []string{"client", "tracking_number"}, Body: []string{"label", "source", "medium", "campaign", "forward_to", "ring_seconds", "whisper", "spam_challenge", "website", "show_when", "record", "text_forward", "text_sms", "text_emails", "call_value"}, ExtraBody: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/calls/numbers/{tracking_number}", PathParams: []string{"client", "tracking_number"}, Body: []string{"label", "source", "medium", "campaign", "forward_to", "ring_seconds", "whisper", "spam_challenge", "website", "show_when", "record", "text_forward", "text_sms", "text_emails", "send_again", "call_value"}, ExtraBody: true}, params, opts...)
 }
 
 // ReleaseTrackingNumber: Release a tracking number
@@ -6201,9 +6201,9 @@ func (c *AdminClient) GetCallSettings(ctx context.Context, params Params, opts .
 //
 // PATCH /clients/{client}/calls/settings
 //
-// Params: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, blocked_numbers, text_forward, text_sms, text_emails, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
+// Params: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
 func (c *AdminClient) UpdateCallSettings(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/calls/settings", PathParams: []string{"client"}, Body: []string{"forward_to", "timezone", "hours", "closed_action", "closed_message", "missed_message", "whisper", "spam_block", "spam_challenge", "spam_challenge_message", "missed_action", "record_calls", "recording_notice", "recording_notice_off", "recording_notice_acknowledged", "transcribe", "outside_transcripts", "ai_notes", "keywords", "keep_recordings_days", "blocked_numbers", "text_forward", "text_sms", "text_emails", "call_value_rule", "call_value_cents", "call_value_min_seconds", "call_value_currency"}, ExtraBody: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/calls/settings", PathParams: []string{"client"}, Body: []string{"forward_to", "timezone", "hours", "closed_action", "closed_message", "missed_message", "whisper", "spam_block", "spam_challenge", "spam_challenge_message", "missed_action", "record_calls", "recording_notice", "recording_notice_off", "recording_notice_acknowledged", "transcribe", "outside_transcripts", "ai_notes", "keywords", "keep_recordings_days", "blocked_numbers", "text_forward", "text_sms", "text_emails", "send_again", "call_value_rule", "call_value_cents", "call_value_min_seconds", "call_value_currency"}, ExtraBody: true}, params, opts...)
 }
 
 // ListCallTrackingChanges: List changes to call tracking
@@ -9851,9 +9851,9 @@ func (c *AdminClient) NmsListRules(ctx context.Context, params Params, opts ...R
 //
 // POST /clients/{client}/nms/save-rule
 //
-// Params: client, rule_id, name, enabled, match, delay_minutes, steps, notify_clear.
+// Params: client, rule_id, name, enabled, match, delay_minutes, send_again, steps, notify_clear.
 func (c *AdminClient) NmsSaveRule(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-rule", PathParams: []string{"client"}, Body: []string{"rule_id", "name", "enabled", "match", "delay_minutes", "steps", "notify_clear"}, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/nms/save-rule", PathParams: []string{"client"}, Body: []string{"rule_id", "name", "enabled", "match", "delay_minutes", "send_again", "steps", "notify_clear"}, TakesKey: true}, params, opts...)
 }
 
 // NmsDeleteRule: Network Monitoring: delete rule

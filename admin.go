@@ -205,9 +205,9 @@ func (c *AdminClient) IterServerTools(ctx context.Context, params Params, opts .
 //
 // GET /server-tools/{tool}
 //
-// Params: tool, client, name, names, type, ip, q, selector, url, host, port, service, id, fields.
+// Params: tool, client, name, names, type, ip, q, selector, url, host, port, service, id, device, fields.
 func (c *AdminClient) RunServerTool(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "GET", Path: "/server-tools/{tool}", PathParams: []string{"tool"}, Query: []string{"client", "name", "names", "type", "ip", "q", "selector", "url", "host", "port", "service", "id", "fields"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "GET", Path: "/server-tools/{tool}", PathParams: []string{"tool"}, Query: []string{"client", "name", "names", "type", "ip", "q", "selector", "url", "host", "port", "service", "id", "device", "fields"}}, params, opts...)
 }
 
 // GetMyProfile: Get your profile
@@ -466,6 +466,24 @@ func (c *AdminClient) IterAgencyScheduledDeletions(ctx context.Context, params P
 	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
 		return c.ListAgencyScheduledDeletions(ctx, p, opts...)
 	}, "scheduled_deletions", params)
+}
+
+// GetAgencyClosure: See whether an agency's account is closed
+//
+// GET /agencies/{agency}/closure
+//
+// Params: agency, fields.
+func (c *AdminClient) GetAgencyClosure(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/agencies/{agency}/closure", PathParams: []string{"agency"}, Query: []string{"fields"}}, params, opts...)
+}
+
+// OpenClosedAccount: Open a closed account for an export
+//
+// POST /agencies/{agency}/closure/open
+//
+// Params: agency.
+func (c *AdminClient) OpenClosedAccount(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/agencies/{agency}/closure/open", PathParams: []string{"agency"}, TakesKey: true}, params, opts...)
 }
 
 // ListMyScheduledDeletions: List the scheduled deletions you can restore
@@ -1200,9 +1218,9 @@ func (c *AdminClient) DataSharingList(ctx context.Context, params Params, opts .
 //
 // POST /clients/{client}/data-sharing
 //
-// Params: client, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, tiktok_permission.
+// Params: client, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, margin_figures, tiktok_permission.
 func (c *AdminClient) DataSharingSave(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sharing", PathParams: []string{"client"}, Body: []string{"name", "kind", "bucket", "prefix", "region", "role_arn", "datasets", "data_sources", "history_months", "hour", "timezone", "paused", "personal_hashes", "personal_plain", "tiktok_permission"}, TakesKey: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "POST", Path: "/clients/{client}/data-sharing", PathParams: []string{"client"}, Body: []string{"name", "kind", "bucket", "prefix", "region", "role_arn", "datasets", "data_sources", "history_months", "hour", "timezone", "paused", "personal_hashes", "personal_plain", "margin_figures", "tiktok_permission"}, TakesKey: true}, params, opts...)
 }
 
 // DataSharingGet: One data sharing destination
@@ -1218,9 +1236,9 @@ func (c *AdminClient) DataSharingGet(ctx context.Context, params Params, opts ..
 //
 // PUT /clients/{client}/data-sharing/{destination}
 //
-// Params: client, destination, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, tiktok_permission.
+// Params: client, destination, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, margin_figures, tiktok_permission.
 func (c *AdminClient) DataSharingUpdate(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/data-sharing/{destination}", PathParams: []string{"client", "destination"}, Body: []string{"name", "kind", "bucket", "prefix", "region", "role_arn", "datasets", "data_sources", "history_months", "hour", "timezone", "paused", "personal_hashes", "personal_plain", "tiktok_permission"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/clients/{client}/data-sharing/{destination}", PathParams: []string{"client", "destination"}, Body: []string{"name", "kind", "bucket", "prefix", "region", "role_arn", "datasets", "data_sources", "history_months", "hour", "timezone", "paused", "personal_hashes", "personal_plain", "margin_figures", "tiktok_permission"}}, params, opts...)
 }
 
 // DataSharingDelete: Delete a data sharing destination
@@ -6014,9 +6032,9 @@ func (c *AdminClient) GetAgencyClientPortal(ctx context.Context, params Params, 
 //
 // PUT /agencies/{agency}/client-portal
 //
-// Params: agency, host, sender.
+// Params: agency, host, sender, sign_in.
 func (c *AdminClient) SetAgencyClientPortal(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PUT", Path: "/agencies/{agency}/client-portal", PathParams: []string{"agency"}, Body: []string{"host", "sender"}}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PUT", Path: "/agencies/{agency}/client-portal", PathParams: []string{"agency"}, Body: []string{"host", "sender", "sign_in"}}, params, opts...)
 }
 
 // RemoveAgencyClientPortal: Stop using the agency's own address and email sender
@@ -6026,6 +6044,49 @@ func (c *AdminClient) SetAgencyClientPortal(ctx context.Context, params Params, 
 // Params: agency.
 func (c *AdminClient) RemoveAgencyClientPortal(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
 	return c.Call(ctx, Spec{Method: "DELETE", Path: "/agencies/{agency}/client-portal", PathParams: []string{"agency"}}, params, opts...)
+}
+
+// ListClientPortalSignIns: List who is signed in on the agency's client portal
+//
+// GET /agencies/{agency}/client-portal/sign-ins
+//
+// Params: agency, fields, limit, cursor.
+func (c *AdminClient) ListClientPortalSignIns(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "GET", Path: "/agencies/{agency}/client-portal/sign-ins", PathParams: []string{"agency"}, Query: []string{"fields", "limit", "cursor"}}, params, opts...)
+}
+
+// IterClientPortalSignIns walks every item of ListClientPortalSignIns, fetching page after page.
+func (c *AdminClient) IterClientPortalSignIns(ctx context.Context, params Params, opts ...RequestOption) iter.Seq2[any, error] {
+	return c.Paginate(ctx, func(ctx context.Context, p Params) (*Response, error) {
+		return c.ListClientPortalSignIns(ctx, p, opts...)
+	}, "", params)
+}
+
+// EndClientPortalSignIns: Sign everyone out of the agency's client portal
+//
+// DELETE /agencies/{agency}/client-portal/sign-ins
+//
+// Params: agency.
+func (c *AdminClient) EndClientPortalSignIns(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/agencies/{agency}/client-portal/sign-ins", PathParams: []string{"agency"}}, params, opts...)
+}
+
+// EndClientPortalSignIn: Sign one person out of the agency's client portal
+//
+// DELETE /agencies/{agency}/client-portal/sign-ins/{sign_in}
+//
+// Params: agency, sign_in.
+func (c *AdminClient) EndClientPortalSignIn(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "DELETE", Path: "/agencies/{agency}/client-portal/sign-ins/{sign_in}", PathParams: []string{"agency", "sign_in"}}, params, opts...)
+}
+
+// SendClientPortalLink: Email someone in a client the client portal's address
+//
+// POST /agencies/{agency}/client-portal/clients/{client}/people/{username}/link
+//
+// Params: agency, client, username.
+func (c *AdminClient) SendClientPortalLink(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
+	return c.Call(ctx, Spec{Method: "POST", Path: "/agencies/{agency}/client-portal/clients/{client}/people/{username}/link", PathParams: []string{"agency", "client", "username"}, TakesKey: true}, params, opts...)
 }
 
 // GetOptimizerAccess: See what you may do in a client's Website Optimizer
@@ -7055,9 +7116,9 @@ func (c *AdminClient) GetCallSettings(ctx context.Context, params Params, opts .
 //
 // PATCH /clients/{client}/calls/settings
 //
-// Params: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, sales_window_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
+// Params: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, swap_text_links, sales_window_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
 func (c *AdminClient) UpdateCallSettings(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/calls/settings", PathParams: []string{"client"}, Body: []string{"forward_to", "timezone", "hours", "closed_action", "closed_message", "missed_message", "whisper", "spam_block", "spam_challenge", "spam_challenge_message", "missed_action", "record_calls", "recording_notice", "recording_notice_off", "recording_notice_acknowledged", "transcribe", "outside_transcripts", "ai_notes", "keywords", "keep_recordings_days", "sales_window_days", "blocked_numbers", "text_forward", "text_sms", "text_emails", "send_again", "call_value_rule", "call_value_cents", "call_value_min_seconds", "call_value_currency"}, ExtraBody: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/calls/settings", PathParams: []string{"client"}, Body: []string{"forward_to", "timezone", "hours", "closed_action", "closed_message", "missed_message", "whisper", "spam_block", "spam_challenge", "spam_challenge_message", "missed_action", "record_calls", "recording_notice", "recording_notice_off", "recording_notice_acknowledged", "transcribe", "outside_transcripts", "ai_notes", "keywords", "keep_recordings_days", "swap_text_links", "sales_window_days", "blocked_numbers", "text_forward", "text_sms", "text_emails", "send_again", "call_value_rule", "call_value_cents", "call_value_min_seconds", "call_value_currency"}, ExtraBody: true}, params, opts...)
 }
 
 // ListCallTrackingChanges: List changes to call tracking
@@ -8113,9 +8174,9 @@ func (c *AdminClient) GetConversionsSettings(ctx context.Context, params Params,
 //
 // PATCH /clients/{client}/conversions/settings
 //
-// Params: client, paused, require_consent, test_event_code, openai_sending, share_margins, lead_notices, extraBody.
+// Params: client, paused, require_consent, test_event_code, openai_sending, share_margins, crm_brake_count, crm_brake_share, crm_held, lead_notices, extraBody.
 func (c *AdminClient) UpdateConversionsSettings(ctx context.Context, params Params, opts ...RequestOption) (*Response, error) {
-	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/conversions/settings", PathParams: []string{"client"}, Body: []string{"paused", "require_consent", "test_event_code", "openai_sending", "share_margins", "lead_notices"}, ExtraBody: true}, params, opts...)
+	return c.Call(ctx, Spec{Method: "PATCH", Path: "/clients/{client}/conversions/settings", PathParams: []string{"client"}, Body: []string{"paused", "require_consent", "test_event_code", "openai_sending", "share_margins", "crm_brake_count", "crm_brake_share", "crm_held", "lead_notices"}, ExtraBody: true}, params, opts...)
 }
 
 // GetConversionsDestinationSecrets: Get which GA4 streams have an API secret
